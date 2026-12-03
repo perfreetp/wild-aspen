@@ -1,0 +1,82 @@
+{
+  "name": "JSON 导入示例",
+  "fps": 25,
+  "shots": [
+    {
+      "id": "shot-a",
+      "code": "SC-01",
+      "name": "开场镜头",
+      "startFrame": 0,
+      "endFrame": 75,
+      "width": 1920,
+      "height": 1080,
+      "safeMarginX": 192,
+      "safeMarginY": 108,
+      "camera": "push-in",
+      "cameraAmount": 0.1,
+      "transition": { "type": "fade-up", "inFrames": 10, "outFrames": 8 }
+    },
+    {
+      "id": "shot-b",
+      "code": "SC-02",
+      "name": "对话镜头",
+      "startFrame": 75,
+      "endFrame": 150,
+      "width": 1920,
+      "height": 1080,
+      "safeMarginX": 192,
+      "safeMarginY": 108,
+      "camera": "static",
+      "cameraAmount": 0.12,
+      "transition": { "type": "fade", "inFrames": 8, "outFrames": 8 }
+    }
+  ],
+  "blocks": [
+    {
+      "id": "blk-1",
+      "shotId": "shot-a",
+      "kind": "narration",
+      "text": "这是一段通过 JSON 导入的旁白,系统会按画面宽度在标点处优先断行,最多三行,超出部分以省略号收尾。",
+      "startFrame": 4,
+      "endFrame": 70,
+      "x": 282,
+      "y": 200,
+      "width": 1356,
+      "style": { "fontSize": 30, "lineHeight": 1.5, "color": "#ffe9a8", "fontFamily": "sans-serif", "bold": false },
+      "offsetFrames": 0,
+      "locked": false,
+      "maxLines": 3
+    },
+    {
+      "id": "blk-2",
+      "shotId": "shot-a",
+      "kind": "subtitle",
+      "character": "林夏",
+      "text": "导入成功,开始排版。",
+      "startFrame": 20,
+      "endFrame": 55,
+      "x": 560,
+      "y": 860,
+      "width": 800,
+      "style": { "fontSize": 36, "lineHeight": 1.4, "color": "#ffffff", "fontFamily": "sans-serif", "bold": false },
+      "offsetFrames": 0,
+      "locked": false,
+      "maxLines": 2
+    },
+    {
+      "id": "blk-3",
+      "shotId": "shot-b",
+      "kind": "ui-hint",
+      "text": "【按钮】点击下一步",
+      "startFrame": 85,
+      "endFrame": 130,
+      "x": 760,
+      "y": 320,
+      "width": 400,
+      "style": { "fontSize": 24, "lineHeight": 1.3, "color": "#9be7ff", "fontFamily": "sans-serif", "bold": true },
+      "offsetFrames": 0,
+      "locked": false,
+      "maxLines": 2
+    }
+  ]
+}
