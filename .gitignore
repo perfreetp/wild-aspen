@@ -16,3 +16,10 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 本项目无头验证产物
+scripts/shots/
+scripts/downloads/
+scripts/smoke.mjs
+*.crdownload
+dist/
