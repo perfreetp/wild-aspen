@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="卫星云图亮温伪彩与三维云体贴图合成系统: 通道配准, 分段色阶, 纹理增强, 云块分割, Konva 图层合成, Three.js 三维贴图与切面联动, 会商图导出。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e2447'/%3E%3Ccircle cx='16' cy='15' r='8' fill='%2338bdf8'/%3E%3Cpath d='M7 19c3-4 6-4 9-1s5 3 9-1' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>卫星云图亮温伪彩与三维云体合成系统</title>
+</head>
+<body>
+  <div class="boot-overlay" id="boot-overlay">
+    <div class="boot-logo">🛰</div>
+    <div class="boot-title">卫星云图伪彩与三维合成系统</div>
+    <div class="boot-sub">正在载入双通道数据 · 投影配准 · 纹理提取 · 云块分割</div>
+    <div class="boot-bar"><i></i></div>
+  </div>
+  <sat-app></sat-app>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

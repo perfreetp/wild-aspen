@@ -1,0 +1,22 @@
+{
+  "name": "sat-cloud-pseudo3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "卫星云图亮温伪彩与三维云体贴图合成系统 (原生 TypeScript + Web Components + Konva + Three.js)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "konva": "^9.3.16",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.169.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.3.5"
+  }
+}
