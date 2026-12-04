@@ -1,0 +1,43 @@
+// 渲染与导出共用的配色（深色工作台风格）
+export const THEME = {
+  gridMinor: 0x232c47,
+  gridMajor: 0x33406a,
+  gridAxis: 0x46568a,
+  outlineStroke: 0x93a6d6,
+  outlineBodyFill: 0x26304f,
+  outlineNeckFill: 0x202944,
+  outlineHeadFill: 0x1c2440,
+  outlineDim: 0x6f80ad,
+  stringLine: 0xe6ecfb,
+  nut: 0x38bdf8,
+  bridge: 0xfb923c,
+  position: 0x6ea8fe,
+  positionFill: 0x1b2748,
+  hole: 0x34d399,
+  holeFill: 0x0f2e26,
+  locked: 0xf5c451,
+  ghost: 0xff6b81,
+  selected: 0xffffff,
+  label: 0xeaf0ff,
+  labelSub: 0xaebbdf,
+  gapText: 0x9fb0d8,
+  calib: 0xff5d73,
+} as const;
+
+// SVG 用字符串色值（与上面数字色对应）
+export const SVG_THEME = {
+  outlineStroke: '#93a6d6',
+  outlineBodyFill: 'rgba(90,110,170,0.14)',
+  outlineNeckFill: 'rgba(70,88,140,0.18)',
+  stringLine: '#e6ecfb',
+  nut: '#38bdf8',
+  bridge: '#fb923c',
+  position: '#6ea8fe',
+  positionFill: '#1b2748',
+  hole: '#34d399',
+  holeFill: 'rgba(52,211,153,0.12)',
+  locked: '#f5c451',
+  ghost: '#ff6b81',
+  label: '#eaf0ff',
+  dim: '#8fa0cc',
+};
