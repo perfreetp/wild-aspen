@@ -1,0 +1,741 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>市集摊位布置总览</title>
+<style>
+:root{
+  --bg:#efece3; --panel:#fbfaf5; --panel2:#f3f0e7; --fg:#2b2721; --mut:#8b8478;
+  --line:#dcd5c5; --accent:#b4552d; --ok:#2e7d4f; --bad:#c93a2e; --chip:#eae5d8;
+  --ground:#e6e1d1; --aisle:#f6f4ec; --grid:#c9c2ae; --ink:#3a352c;
+  --za:#3f9d5c; --zb:#d9703b; --zc:#4a80c0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191713; --panel:#242119; --panel2:#2b2721; --fg:#e8e3d6; --mut:#9a917e;
+    --line:#3b362b; --accent:#e07a4a; --ok:#4cae74; --bad:#e0604f; --chip:#332e25;
+    --ground:#23201a; --aisle:#2e2a22; --grid:#3a352a; --ink:#d8d2c2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191713; --panel:#242119; --panel2:#2b2721; --fg:#e8e3d6; --mut:#9a917e;
+  --line:#3b362b; --accent:#e07a4a; --ok:#4cae74; --bad:#e0604f; --chip:#332e25;
+  --ground:#23201a; --aisle:#2e2a22; --grid:#3a352a; --ink:#d8d2c2;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+#app{
+  flex:1; display:grid; grid-template-columns:300px 1fr; gap:12px; min-height:0;
+  padding-block:12px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+/* ---------- 侧栏 ---------- */
+#side{
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:14px;
+}
+#side h1{font-size:17px; margin:0}
+#side .sub{color:var(--mut); font-size:12px; margin:0}
+.sect{font-size:12px; color:var(--mut); letter-spacing:.08em; margin:0 0 6px}
+.zcard{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+  padding:9px 10px; cursor:pointer; color:var(--fg); font:inherit; margin-bottom:6px;
+}
+.zcard:hover{border-color:var(--mut)}
+.zcard.on{outline:2px solid var(--accent); outline-offset:-1px}
+.zdot{width:12px;height:12px;border-radius:4px;flex:none}
+.zcard b{flex:1}
+.zcard small{color:var(--mut)}
+.zbad{color:var(--bad); font-weight:600}
+.conflict{
+  border:1px solid var(--bad); border-radius:10px; padding:10px; margin-bottom:8px;
+  background:color-mix(in srgb, var(--bad) 7%, var(--panel));
+}
+.conflict b{color:var(--bad)}
+.conflict p{margin:4px 0 8px; font-size:12.5px}
+.btn{
+  font:inherit; font-size:12.5px; border:1px solid var(--line); background:var(--panel2);
+  color:var(--fg); border-radius:8px; padding:5px 10px; cursor:pointer;
+}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.warn{background:var(--bad); border-color:var(--bad); color:#fff}
+.btnrow{display:flex; gap:6px; flex-wrap:wrap}
+.lyr{display:flex; align-items:center; gap:8px; padding:3px 0; font-size:13px; cursor:pointer}
+.lyr input{accent-color:var(--accent)}
+.hint{font-size:12px; color:var(--mut); margin:0}
+/* ---------- 视口 ---------- */
+#stage{position:relative; min-width:0; min-height:0}
+market-viewport{position:absolute; inset:0; display:block}
+market-viewport canvas{width:100%; height:100%; display:block; border-radius:12px; border:1px solid var(--line); cursor:grab; touch-action:none}
+market-viewport canvas.drag{cursor:grabbing}
+#hud{
+  position:absolute; left:10px; top:10px; display:flex; gap:6px; flex-wrap:wrap;
+  pointer-events:none; font-size:12px;
+}
+#hud span{background:color-mix(in srgb, var(--panel) 85%, transparent); border:1px solid var(--line);
+  border-radius:7px; padding:2px 8px; backdrop-filter:blur(4px)}
+#hud .bad{color:var(--bad); font-weight:600}
+#viewbtns{position:absolute; right:10px; top:10px; display:flex; gap:6px}
+/* ---------- 检视面板 ---------- */
+stall-inspector{
+  position:absolute; right:10px; bottom:10px; width:280px; display:block;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px;
+  box-shadow:0 6px 24px rgb(0 0 0 / .18); font-size:13px;
+}
+stall-inspector[hidden]{display:none}
+stall-inspector h3{margin:0 0 2px; font-size:15px}
+stall-inspector .kv{display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px dashed var(--line)}
+stall-inspector .kv span:first-child{color:var(--mut)}
+stall-inspector select{font:inherit; background:var(--panel2); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:2px 4px}
+.tagbad{color:var(--bad); font-weight:600}
+.tagok{color:var(--ok); font-weight:600}
+/* ---------- 导出 ---------- */
+export-sheet{
+  position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+  background:var(--bg); padding-block:16px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+export-sheet[hidden]{display:none}
+export-sheet .bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+export-sheet .bar h2{margin:0; font-size:17px; flex:1}
+export-sheet .tabs{display:flex; gap:6px}
+export-sheet .tab.on{background:var(--accent); border-color:var(--accent); color:#fff}
+export-sheet .body{flex:1; overflow-y:auto; min-height:0}
+.zsec{border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:14px; margin-bottom:14px}
+.zsec h3{margin:0 0 4px; font-size:15px}
+.cfg{display:flex; gap:14px; flex-wrap:wrap; border-top:1px dashed var(--line); padding:12px 0}
+.cfg .figs{display:flex; gap:10px; flex:none}
+.cfg .fig{background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px}
+.cfg .fig figcaption{font-size:11px; color:var(--mut); text-align:center}
+.cfg .meta{flex:1; min-width:220px; font-size:12.5px}
+.cfg .meta p{margin:3px 0}
+.idchips{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+.idchips span{background:var(--chip); border-radius:5px; padding:1px 6px; font-size:11.5px; font-variant-numeric:tabular-nums}
+#toast{
+  position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+  background:var(--ink); color:var(--bg); padding:8px 16px; border-radius:9px;
+  font-size:13px; opacity:0; transition:opacity .25s; pointer-events:none; z-index:99;
+}
+#menuBtn{display:none}
+@media (max-width:860px){
+  #app{grid-template-columns:1fr}
+  #side{position:fixed; z-index:40; left:12px; top:12px; bottom:12px; width:min(300px,86vw);
+    transform:translateX(-115%); transition:transform .2s; box-shadow:0 8px 30px rgb(0 0 0 / .3)}
+  #side.open{transform:none}
+  #menuBtn{display:block; position:absolute; left:10px; top:10px; z-index:5}
+  #hud{left:10px; top:52px}
+  stall-inspector{width:min(280px, calc(100vw - 20px))}
+}
+</style>
+
+<div id="app">
+  <aside id="side">
+    <div>
+      <h1>市集摊位布置总览</h1>
+      <p class="sub">场地 112m × 72m · 柱网 8m · 主通道 4m / 次通道 3m</p>
+    </div>
+    <div>
+      <p class="sect">分区（点击锁定 / 再点解除）</p>
+      <div id="zlist"></div>
+    </div>
+    <div id="conflicts"></div>
+    <div>
+      <p class="sect">图层</p>
+      <div id="layers"></div>
+    </div>
+    <div>
+      <p class="sect">导出（按分区切分，交搭建商备料 / 主办方落位）</p>
+      <div class="btnrow">
+        <button class="btn pri" id="btnExport">拼装示意 + 编号清单</button>
+      </div>
+    </div>
+    <p class="hint">拖动旋转 · Shift/右键拖动平移 · 滚轮缩放 · 点击摊位查看与改排 · 远处只画轮廓编号，靠近自动补棚架、背板、陈列台。</p>
+  </aside>
+  <div id="stage">
+    <button class="btn" id="menuBtn">☰ 面板</button>
+    <market-viewport></market-viewport>
+    <div id="hud"></div>
+    <div id="viewbtns">
+      <button class="btn" id="btnSpin">⟳ 旋转</button>
+      <button class="btn" id="btnReset">复位视角</button>
+    </div>
+    <stall-inspector hidden></stall-inspector>
+  </div>
+</div>
+<export-sheet hidden></export-sheet>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ==================== 场地数据 ==================== */
+const AISLES=[
+  {id:'mh', label:'主通道(横)', main:true,  x0:-56, x1:56, y0:-2,   y1:2},
+  {id:'mv', label:'主通道(纵)', main:true,  x0:-2,  x1:2,  y0:-32,  y1:32},
+  {id:'shn',label:'次通道(北)', main:false, x0:-56, x1:56, y0:18.5, y1:21.5},
+  {id:'shs',label:'次通道(南)', main:false, x0:-56, x1:56, y0:-21.5,y1:-18.5},
+  {id:'svw',label:'次通道(西)', main:false, x0:-29.5,x1:-26.5,y0:-32,y1:32},
+  {id:'sve',label:'次通道(东)', main:false, x0:26.5, x1:29.5,y0:-32,y1:32},
+];
+const XR=[[-56,-29.5],[-26.5,-2],[2,26.5],[29.5,56]];
+const YR=[[-32,-21.5],[-18.5,-2],[2,18.5],[21.5,32]];
+const ZONES={
+  A:{name:'生鲜区', color:'#3f9d5c', depth:2.5, blocks:['0,0','0,1','0,2','0,3']},
+  B:{name:'熟食区', color:'#d9703b', depth:3.0, blocks:['1,2','1,3','2,2','2,3']},
+  C:{name:'杂货区', color:'#4a80c0', depth:2.5, blocks:['3,0','3,1','3,2','3,3','1,0','1,1','2,0','2,1']},
+};
+const SLOPE=20*Math.PI/180, STALL_W=2.9, STALL_H=2.5, PITCH=3.0;
+const overhang=d=>0.3+0.1*(d-2);                 // 棚面水平外挑（随进深）
+const CLEAR_OF=a=>a.main?3.2:2.3;                // 通道要求剩余通行净宽
+const COLS=[];
+for(let gx=-56;gx<=56.01;gx+=8)for(let gy=-32;gy<=32.01;gy+=8){
+  if(!AISLES.some(a=>gx>a.x0-0.01&&gx<a.x1+0.01&&gy>a.y0-0.01&&gy<a.y1+0.01)) COLS.push([gx,gy]);
+}
+/* ==================== 状态 ==================== */
+const bus=new EventTarget();
+const emit=t=>bus.dispatchEvent(new CustomEvent(t));
+const S={
+  cam:{yaw:0.65, elev:0.92, scale:8.5, px:0, py:0},
+  stalls:[], rowDepth:{}, focus:null, selId:null, spin:false,
+  layers:{outline:true, number:true, canopy:true, back:true, counter:true, proj:true},
+  aisleInfo:[], drawList:[],
+};
+/* ==================== 落位生成 ==================== */
+function genLayout(){
+  S.stalls=[];
+  const cnt={A:0,B:0,C:0};
+  for(const [zk,z] of Object.entries(ZONES)){
+    for(const bk of z.blocks){
+      const [bi,bj]=bk.split(',').map(Number);
+      const [x0,x1]=XR[bi], [y0,y1]=YR[bj];
+      const edges=[];
+      const below=AISLES.find(a=>Math.abs(a.y1-y0)<0.01 && a.x0<a.x1 && a.y1-a.y0<10 && a.x1-a.x0>50);
+      const above=AISLES.find(a=>Math.abs(a.y0-y1)<0.01 && a.x1-a.x0>50);
+      if(below) edges.push({side:'S', front:y0, dir:-1, aisle:below});
+      if(above) edges.push({side:'N', front:y1, dir:1,  aisle:above});
+      for(const e of edges){
+        const rk=`${zk}|${bk}|${e.side}`;
+        const d=S.rowDepth[rk] ?? z.depth;
+        const ry0 = e.side==='S' ? y0 : y1-d;
+        const n=Math.floor((x1-x0-1.0)/PITCH);
+        const startX=x0+0.5+((x1-x0-1.0)-n*PITCH)/2;
+        for(let i=0;i<n;i++){
+          const sx=startX+i*PITCH, sw=STALL_W;
+          let blocked=false;
+          for(const cp of COLS){
+            if(cp[0]>sx-0.25&&cp[0]<sx+sw+0.25&&cp[1]>ry0-0.25&&cp[1]<ry0+d+0.25){blocked=true;break;}
+          }
+          if(blocked) continue;                       // 让柱
+          cnt[zk]++;
+          const o=overhang(d);
+          S.stalls.push({
+            id:`${zk}-${String(cnt[zk]).padStart(2,'0')}`, zone:zk, row:rk, block:bk, side:e.side,
+            x0:sx, x1:sx+sw, y0:ry0, y1:ry0+d, w:sw, d, h:STALL_H, o,
+            dir:e.dir, front:e.front, back:e.aisle.main, conflict:false,
+            cx:sx+sw/2, cy:ry0+d/2,
+          });
+        }
+      }
+    }
+  }
+  computeConflicts();
+  emit('layout');
+}
+function computeConflicts(){
+  for(const st of S.stalls) st.conflict=false;
+  S.aisleInfo=[];
+  for(const a of AISLES){
+    if(!(a.x1-a.x0 > a.y1-a.y0)) continue;           // 只检横向通道（摊位均面向东西通道）
+    const req=CLEAR_OF(a);
+    let lowMax=0, highMax=0; const low=[], high=[];
+    for(const st of S.stalls){
+      const py0 = st.dir===-1 ? st.front - st.o : st.y0;
+      const py1 = st.dir=== 1 ? st.front + st.o : st.y1;
+      if(st.cy < a.y0 && py1 > a.y0+0.001 && py0 < a.y1){
+        const intr=Math.min(py1,a.y1)-a.y0; low.push([st,intr]); lowMax=Math.max(lowMax,intr);
+      }else if(st.cy > a.y1 && py0 < a.y1-0.001 && py1 > a.y0){
+        const intr=a.y1-Math.max(py0,a.y0); high.push([st,intr]); highMax=Math.max(highMax,intr);
+      }
+    }
+    const clear=a.y1-a.y0-lowMax-highMax;
+    const ok=clear >= req-0.001;
+    const allow=(a.y1-a.y0-req)/2;                 // 每侧允许占用的投影份额
+    const involved=[];
+    if(!ok) for(const [st,intr] of [...low,...high]){
+      if(intr>allow+0.001){ st.conflict=true; involved.push(st.id); }   // 只标超限一侧，不误伤邻区
+    }
+    S.aisleInfo.push({aisle:a, clear, req, ok, involved});
+  }
+}
+/* ==================== 视口组件 ==================== */
+function hexA(hex,a){
+  const n=parseInt(hex.slice(1),16);
+  return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;
+}
+class MarketViewport extends HTMLElement{
+  connectedCallback(){
+    this.innerHTML='<canvas></canvas>';
+    this.cv=this.querySelector('canvas');
+    this.ctx=this.cv.getContext('2d');
+    this.ro=new ResizeObserver(()=>this.resize());
+    this.ro.observe(this);
+    this.bindInput();
+    bus.addEventListener('layout',()=>this.req());
+    bus.addEventListener('ui',()=>this.req());
+    this.loop=this.loop.bind(this);
+    requestAnimationFrame(this.loop);
+  }
+  resize(){
+    const r=this.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    this.W=r.width; this.H=r.height;
+    this.cv.width=Math.max(1,r.width*dpr); this.cv.height=Math.max(1,r.height*dpr);
+    this.ctx.setTransform(dpr,0,0,dpr,0,0);
+    this.req();
+  }
+  req(){ this.dirty=true; }
+  P(x,y,z){
+    const c=S.cam, xr=x*this.cy_-y*this.sy_, yr=x*this.sy_+y*this.cy_;
+    return [this.W/2+xr*c.scale+c.px, this.H/2+(yr*this.se-z*this.ce)*c.scale+c.py, yr];
+  }
+  loop(){
+    if(S.spin){ S.cam.yaw+=0.0032; this.dirty=true; }
+    if(this.dirty && this.W>0){ this.dirty=false; this.render(); }
+    requestAnimationFrame(this.loop);
+  }
+  render(){
+    const ctx=this.ctx, c=S.cam, L=S.layers;
+    this.cy_=Math.cos(c.yaw); this.sy_=Math.sin(c.yaw);
+    this.se=Math.sin(c.elev); this.ce=Math.cos(c.elev);
+    const cs=getComputedStyle(document.documentElement);
+    const GROUND=cs.getPropertyValue('--ground').trim(), AISLE=cs.getPropertyValue('--aisle').trim(),
+          GRID=cs.getPropertyValue('--grid').trim(), INK=cs.getPropertyValue('--ink').trim(),
+          BG=cs.getPropertyValue('--bg').trim();
+    ctx.clearRect(0,0,this.W,this.H);
+    ctx.fillStyle=BG; ctx.fillRect(0,0,this.W,this.H);
+    const quad=(pts,fill,stroke,lw)=>{
+      ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+      for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
+      ctx.closePath();
+      if(fill){ctx.fillStyle=fill;ctx.fill();}
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}
+    };
+    const seg=(a,b)=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();};
+    const V=[[-56,-32],[56,-32],[56,32],[-56,32]].map(p=>this.P(p[0],p[1],0));
+    quad(V, GROUND, GRID, 1.5);
+    // 柱网网格线
+    ctx.strokeStyle=GRID; ctx.lineWidth=1; ctx.globalAlpha=.5;
+    for(let gx=-48;gx<56;gx+=8) seg(this.P(gx,-32,0),this.P(gx,32,0));
+    for(let gy=-24;gy<32;gy+=8) seg(this.P(-56,gy,0),this.P(56,gy,0));
+    ctx.globalAlpha=1;
+    // 区块底色
+    for(const [zk,z] of Object.entries(ZONES)){
+      if(S.focus && S.focus!==zk) continue;
+      for(const bk of z.blocks){
+        const [bi,bj]=bk.split(',').map(Number);
+        quad([this.P(XR[bi][0],YR[bj][0],0),this.P(XR[bi][1],YR[bj][0],0),
+              this.P(XR[bi][1],YR[bj][1],0),this.P(XR[bi][0],YR[bj][1],0)], hexA(z.color,.06));
+      }
+    }
+    // 通道
+    for(const a of AISLES){
+      quad([this.P(a.x0,a.y0,0),this.P(a.x1,a.y0,0),this.P(a.x1,a.y1,0),this.P(a.x0,a.y1,0)], AISLE, GRID, .8);
+      if(c.scale>4){
+        const p=this.P((a.x0+a.x1)/2,(a.y0+a.y1)/2,0);
+        ctx.fillStyle=INK; ctx.globalAlpha=.55;
+        ctx.font='11px system-ui'; ctx.textAlign='center';
+        ctx.fillText(`${a.label} ${(a.main?4:3).toFixed(1)}m`, p[0], p[1]+3);
+        ctx.globalAlpha=1;
+      }
+    }
+    // 棚面投影（地面层）
+    if(L.proj){
+      for(const st of S.stalls){
+        const py0=st.dir===-1?st.front-st.o:st.y0, py1=st.dir===1?st.front+st.o:st.y1;
+        const a=S.focus&&S.focus!==st.zone?0.05:(st.conflict?0.4:0.16);
+        quad([this.P(st.x0,py0,0.02),this.P(st.x1,py0,0.02),this.P(st.x1,py1,0.02),this.P(st.x0,py1,0.02)],
+             st.conflict?hexA('#c93a2e',a):hexA(ZONES[st.zone].color,a),
+             st.conflict?'#c93a2e':null, 1);
+      }
+    }
+    // 摊位：视口裁剪 + 深度排序 + LOD
+    const near=c.scale>=6.5;
+    const items=[];
+    for(const st of S.stalls){
+      const p=this.P(st.cx,st.cy,0);
+      const r=(st.w+st.d)*0.8*c.scale+st.h*c.scale+30;
+      if(p[0]<-r||p[0]>this.W+r||p[1]<-r||p[1]>this.H+r) continue;   // 视口裁剪
+      items.push([p[2],st]);
+    }
+    items.sort((a,b)=>a[0]-b[0]);
+    S.drawList=[];
+    let visible=0;
+    for(const [,st] of items){
+      const alpha=S.focus&&S.focus!==st.zone?0.12:1;
+      this.drawStall(st, near, alpha, quad, seg, INK);
+      visible++;
+    }
+    // 柱（画在摊位之上，便于核对压占）
+    for(const cp of COLS){
+      const p=this.P(cp[0],cp[1],0);
+      if(p[0]<-20||p[0]>this.W+20||p[1]<-20||p[1]>this.H+20) continue;
+      const s=0.25;
+      quad([this.P(cp[0]-s,cp[1]-s,0),this.P(cp[0]+s,cp[1]-s,0),this.P(cp[0]+s,cp[1]+s,0),this.P(cp[0]-s,cp[1]+s,0)], INK);
+      ctx.strokeStyle=INK; ctx.globalAlpha=.45; ctx.lineWidth=1.5;
+      seg(this.P(cp[0],cp[1],0), this.P(cp[0],cp[1],4.2));
+      ctx.globalAlpha=1;
+    }
+    // 分区名
+    if(c.scale<9){
+      ctx.textAlign='center';
+      for(const [zk,z] of Object.entries(ZONES)){
+        let sx=0,sy=0,n=0;
+        for(const bk of z.blocks){const [bi,bj]=bk.split(',').map(Number);sx+=(XR[bi][0]+XR[bi][1])/2;sy+=(YR[bj][0]+YR[bj][1])/2;n++;}
+        const p=this.P(sx/n,sy/n,0);
+        ctx.font=`700 ${Math.min(20,Math.max(11,c.scale*1.6))}px system-ui`;
+        ctx.fillStyle=ZONES[zk].color; ctx.globalAlpha=S.focus&&S.focus!==zk?0.15:0.5;
+        ctx.fillText(z.name,p[0],p[1]);
+        ctx.globalAlpha=1;
+      }
+    }
+    updateHUD(visible);
+  }
+  drawStall(st, near, alpha, quad, seg, INK){
+    const ctx=this.ctx, L=S.layers, zc=ZONES[st.zone].color;
+    const x0=st.x0,x1=st.x1,y0=st.y0,y1=st.y1,front=st.front,dir=st.dir;
+    const backY=dir===-1?y1:y0, fY=front+dir*st.o;
+    const t=Math.tan(SLOPE), hB=st.h, hF=hB-(st.d+st.o)*t, hFront=hB-st.d*t;
+    const foot=[this.P(x0,y0,0),this.P(x1,y0,0),this.P(x1,y1,0),this.P(x0,y1,0)];
+    const sel=S.selId===st.id;
+    ctx.globalAlpha=alpha;
+    if(!near){
+      // 远：只留轮廓 + 编号
+      quad(foot, hexA(zc,.28), st.conflict?'#c93a2e':hexA(zc,.9), st.conflict?2:1.2);
+      if(L.number && S.cam.scale>=3.2) this.label(st.id, this.P(st.cx,st.cy,0.3), sel?'#c93a2e':INK, S.cam.scale*1.05);
+      if(sel){quad(foot,null,'#e0a92e',2.5);}
+      S.drawList.push({st,polys:[foot]});
+      ctx.globalAlpha=1; return;
+    }
+    // 近：轮廓 → 背板 → 柱 → 陈列台 → 棚架 → 编号（按深度排面片）
+    const faces=[];
+    if(L.outline) quad(foot, hexA(zc,.10), st.conflict?'#c93a2e':hexA(zc,.85), st.conflict?2:1.2);
+    if(st.back && L.back){
+      const q=[this.P(x0,backY,0),this.P(x1,backY,0),this.P(x1,backY,hB),this.P(x0,backY,hB)];
+      faces.push([q[0][2]+q[1][2], ()=>quad(q,'rgba(90,81,72,.9)','rgba(60,54,46,.9)',1)]);
+    }
+    if(L.counter){
+      const cy0=Math.min(front,front-dir*0.7), cy1=Math.max(front,front-dir*0.7);
+      const cx0=x0+0.3, cx1=x1-0.3, zh=0.85;
+      const c8=[[cx0,cy0,0],[cx1,cy0,0],[cx1,cy1,0],[cx0,cy1,0],[cx0,cy0,zh],[cx1,cy0,zh],[cx1,cy1,zh],[cx0,cy1,zh]].map(p=>this.P(...p));
+      const fs=[[0,1,5,4,.32],[1,2,6,5,.32],[2,3,7,6,.32],[3,0,4,7,.32],[4,5,6,7,.5]];
+      for(const f of fs){
+        const q=[c8[f[0]],c8[f[1]],c8[f[2]],c8[f[3]]];
+        faces.push([q.reduce((s,p)=>s+p[2],0)/4, ()=>quad(q,hexA('#b8a98c',f[4]+.35),'rgba(80,70,55,.6)',.8)]);
+      }
+    }
+    if(L.canopy){
+      const q=[this.P(x0,backY,hB),this.P(x1,backY,hB),this.P(x1,fY,hF),this.P(x0,fY,hF)];
+      faces.push([q.reduce((s,p)=>s+p[2],0)/4, ()=>{
+        quad(q, hexA(zc,.78), 'rgba(0,0,0,.3)', 1);
+        ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=.8;
+        for(const f of [1/3,2/3]){
+          const xi=x0+(x1-x0)*f;
+          seg(this.P(xi,backY,hB), this.P(xi,fY,hF));
+        }
+        seg(this.P(x0,fY,hF), this.P(x1,fY,hF));
+      }]);
+    }
+    faces.sort((a,b)=>a[0]-b[0]).forEach(f=>f[1]());
+    // 立柱
+    ctx.strokeStyle='rgba(107,100,90,.95)'; ctx.lineWidth=1.5;
+    seg(this.P(x0,backY,0),this.P(x0,backY,hB)); seg(this.P(x1,backY,0),this.P(x1,backY,hB));
+    seg(this.P(x0,front,0),this.P(x0,front,hFront)); seg(this.P(x1,front,0),this.P(x1,front,hFront));
+    if(L.number) this.label(st.id, this.P(st.cx,st.cy,hB+0.45), st.conflict?'#c93a2e':INK, S.cam.scale*1.0);
+    if(sel){
+      quad(foot,null,'#e0a92e',2.5);
+      const p=this.P(st.cx,st.cy,hB+1.1);
+      ctx.fillStyle='#e0a92e'; ctx.beginPath(); ctx.arc(p[0],p[1],3.5,0,7); ctx.fill();
+    }
+    const cano=[this.P(x0,backY,hB),this.P(x1,backY,hB),this.P(x1,fY,hF),this.P(x0,fY,hF)];
+    S.drawList.push({st,polys:[cano,foot]});
+    ctx.globalAlpha=1;
+  }
+  label(txt,p,color,size){
+    const ctx=this.ctx, fs=Math.min(15,Math.max(8,size));
+    ctx.font=`600 ${fs}px system-ui`; ctx.textAlign='center';
+    ctx.lineWidth=3; ctx.strokeStyle='rgba(255,255,255,.75)';
+    ctx.strokeText(txt,p[0],p[1]); ctx.fillStyle=color; ctx.fillText(txt,p[0],p[1]);
+  }
+  bindInput(){
+    const cv=this.cv;
+    let drag=null;
+    cv.addEventListener('contextmenu',e=>e.preventDefault());
+    cv.addEventListener('pointerdown',e=>{
+      cv.setPointerCapture(e.pointerId); cv.classList.add('drag');
+      drag={x:e.clientX,y:e.clientY,mode:(e.button===2||e.shiftKey)?'pan':'orbit',moved:0};
+    });
+    cv.addEventListener('pointermove',e=>{
+      if(!drag) return;
+      const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+      drag.moved+=Math.abs(dx)+Math.abs(dy); drag.x=e.clientX; drag.y=e.clientY;
+      if(drag.mode==='pan'){ S.cam.px+=dx; S.cam.py+=dy; }
+      else{ S.cam.yaw+=dx*0.006; S.cam.elev=Math.min(1.35,Math.max(0.35,S.cam.elev+dy*0.004)); }
+      this.req();
+    });
+    cv.addEventListener('pointerup',e=>{
+      cv.classList.remove('drag');
+      if(drag && drag.moved<5) this.pick(e);
+      drag=null;
+    });
+    cv.addEventListener('wheel',e=>{
+      e.preventDefault();
+      const r=cv.getBoundingClientRect(), mx=e.clientX-r.left-this.W/2, my=e.clientY-r.top-this.H/2;
+      const k=Math.exp(-e.deltaY*0.0012);
+      const ns=Math.min(32,Math.max(2.5,S.cam.scale*k)), f=ns/S.cam.scale;
+      S.cam.px=mx-(mx-S.cam.px)*f; S.cam.py=my-(my-S.cam.py)*f; S.cam.scale=ns;
+      this.req();
+    },{passive:false});
+  }
+  pick(e){
+    const r=this.cv.getBoundingClientRect(), pt=[e.clientX-r.left,e.clientY-r.top];
+    const pip=(poly)=>{
+      let s=0;
+      for(let i=0;i<poly.length;i++){
+        const a=poly[i],b=poly[(i+1)%poly.length];
+        const cr=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]);
+        if(cr!==0){ if(s===0)s=Math.sign(cr); else if(s!==Math.sign(cr)) return false; }
+      }
+      return true;
+    };
+    for(let i=S.drawList.length-1;i>=0;i--){
+      const d=S.drawList[i];
+      if(d.polys.some(pip)){ S.selId=d.st.id; emit('ui'); showInspector(); return; }
+    }
+    S.selId=null; emit('ui'); showInspector();
+  }
+}
+customElements.define('market-viewport',MarketViewport);
+/* ==================== HUD / 侧栏 ==================== */
+const $=s=>document.querySelector(s);
+function updateHUD(visible){
+  const bad=S.aisleInfo.filter(a=>!a.ok).length;
+  $('#hud').innerHTML=
+    `<span>视角 ${(S.cam.yaw*180/Math.PI%360+360)%360|0}°</span>`+
+    `<span>缩放 ${S.cam.scale.toFixed(1)}×</span>`+
+    `<span>可见 ${visible} / ${S.stalls.length} 摊</span>`+
+    (bad?`<span class="bad">⚠ ${bad} 处通道冲突</span>`:`<span>通道净空 ✓</span>`);
+}
+function renderSidebar(){
+  const zl=$('#zlist'); zl.innerHTML='';
+  for(const [zk,z] of Object.entries(ZONES)){
+    const sts=S.stalls.filter(s=>s.zone===zk);
+    const nb=sts.filter(s=>s.back).length, nc=sts.filter(s=>s.conflict).length;
+    const b=document.createElement('button');
+    b.className='zcard'+(S.focus===zk?' on':'');
+    b.innerHTML=`<span class="zdot" style="background:${z.color}"></span><b>${z.name}</b>`+
+      `<small>${sts.length} 摊 · 背板 ${nb}${nc?` · <span class="zbad">冲突 ${nc}</span>`:''}</small>`;
+    b.onclick=()=>{ S.focus=S.focus===zk?null:zk; emit('ui'); renderSidebar(); };
+    zl.appendChild(b);
+  }
+  const cf=$('#conflicts'); cf.innerHTML='';
+  const bad=S.aisleInfo.filter(a=>!a.ok);
+  if(bad.length){
+    const t=document.createElement('p'); t.className='sect'; t.textContent='⚠ 通道冲突'; cf.appendChild(t);
+    for(const info of bad){
+      const div=document.createElement('div'); div.className='conflict';
+      const zones=[...new Set(S.stalls.filter(s=>info.involved.includes(s.id)).map(s=>ZONES[s.zone].name))];
+      div.innerHTML=`<b>${info.aisle.label}：棚面投影侵入</b>
+        <p>剩余通行 ${info.clear.toFixed(2)}m &lt; 要求 ${info.req}m，涉及 ${zones.join('、')} ${info.involved.length} 摊。收窄该排进深可解除。</p>`;
+      const row=document.createElement('div'); row.className='btnrow';
+      const b1=document.createElement('button'); b1.className='btn'; b1.textContent='定位';
+      b1.onclick=()=>{ centerOn((info.aisle.x0+info.aisle.x1)/2,(info.aisle.y0+info.aisle.y1)/2);
+        const zk=S.stalls.find(s=>s.id===info.involved[0])?.zone; if(zk){S.focus=zk;} emit('ui'); renderSidebar(); };
+      const b2=document.createElement('button'); b2.className='btn warn'; b2.textContent='收窄至 2.5m 并重排';
+      b2.onclick=()=>{
+        for(const id of info.involved){
+          const st=S.stalls.find(s=>s.id===id);
+          if(st) S.rowDepth[st.row]=2.5;
+        }
+        genLayout(); renderSidebar(); showInspector();
+        toast('已收窄重排，重新核算通道净空');
+      };
+      row.append(b1,b2); div.appendChild(row); cf.appendChild(div);
+    }
+  }
+}
+function centerOn(x,y){
+  const c=S.cam, cy=Math.cos(c.yaw), sy=Math.sin(c.yaw);
+  const xr=x*cy-y*sy, yr=x*sy+y*cy;
+  c.scale=Math.max(c.scale,10);
+  c.px=-xr*c.scale; c.py=-yr*Math.sin(c.elev)*c.scale;
+  emit('ui');
+}
+function renderLayers(){
+  const box=$('#layers'); box.innerHTML='';
+  const defs=[['outline','摊位轮廓'],['number','摊位编号'],['canopy','棚架'],['back','背板层'],['counter','陈列台'],['proj','棚面投影']];
+  for(const [k,name] of defs){
+    const l=document.createElement('label'); l.className='lyr';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=S.layers[k];
+    cb.onchange=()=>{S.layers[k]=cb.checked; emit('ui');};
+    l.append(cb,document.createTextNode(name)); box.appendChild(l);
+  }
+}
+/* ==================== 检视面板 ==================== */
+function showInspector(){
+  const el=document.querySelector('stall-inspector');
+  const st=S.stalls.find(s=>s.id===S.selId);
+  if(!st){ el.hidden=true; return; }
+  el.hidden=false;
+  const z=ZONES[st.zone];
+  const curD=S.rowDepth[st.row] ?? z.depth;
+  el.innerHTML=`
+    <h3>${st.id} <small style="color:${z.color}">■ ${z.name}</small></h3>
+    <div class="kv"><span>区块 / 排</span><span>${st.block} · ${st.side==='S'?'南':'北'}排</span></div>
+    <div class="kv"><span>模块（棚架目录）</span><span>2×1.5m宽 · ${st.d}m深 · ${st.h}m高</span></div>
+    <div class="kv"><span>背板</span><span>${st.back?'有（独立层）':'无'}</span></div>
+    <div class="kv"><span>棚面</span><span>坡20° · 外挑 ${st.o.toFixed(2)}m</span></div>
+    <div class="kv"><span>通道净空</span><span class="${st.conflict?'tagbad':'tagok'}">${st.conflict?'投影侵入通道':'✓ 达标'}</span></div>
+    <div style="margin-top:10px">
+      <span style="color:var(--mut);font-size:12px">本排进深</span>
+      <select id="depthSel">${[2.0,2.25,2.5,2.75,3.0].map(d=>`<option ${Math.abs(d-curD)<0.001?'selected':''}>${d.toFixed(2)}</option>`).join('')}</select> m
+      <button class="btn pri" id="applyDepth" style="margin-left:6px">收窄/调整并重排</button>
+    </div>
+    <p class="hint" style="margin-top:8px">重排只影响本排（${st.row}），其余摊位不动。</p>`;
+  el.querySelector('#applyDepth').onclick=()=>{
+    S.rowDepth[st.row]=parseFloat(el.querySelector('#depthSel').value);
+    genLayout(); renderSidebar(); showInspector();
+    toast(`已按 ${el.querySelector('#depthSel').value}m 重排本排`);
+  };
+}
+/* ==================== 导出 ==================== */
+function svgFront(st){
+  const w=2.9,h=2.5,k=28,ox=14,oy=8;
+  const W=w*k, H=h*k;
+  let s=`<svg width="${W+28}" height="${H+30}" viewBox="0 0 ${W+28} ${H+30}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  s+=`<line x1="${ox+W/2}" y1="${oy}" x2="${ox+W/2}" y2="${oy+H}" stroke="currentColor" stroke-dasharray="3 2" opacity=".6"/>`;
+  if(st.back) s+=`<rect x="${ox}" y="${oy}" width="${W}" height="5" fill="currentColor" opacity=".55"/>`;
+  s+=`<text x="${ox+W/2}" y="${oy+H+16}" font-size="10" text-anchor="middle" fill="currentColor">2×1.5m 模块 · 宽2.9m${st.back?' · 背板':''}</text></svg>`;
+  return s;
+}
+function svgSide(st){
+  const k=26, ox=16, gy=78, t=Math.tan(SLOPE);
+  const d=st.d, o=st.o, hB=st.h, hF=hB-(d+o)*t;
+  const X=v=>ox+v*k, Y=v=>gy-v*k;
+  let s=`<svg width="${X(d+o)+22}" height="100" viewBox="0 0 ${X(d+o)+22} 100" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<line x1="6" y1="${gy}" x2="${X(d+o)+14}" y2="${gy}" stroke="currentColor"/>`;
+  s+=`<line x1="${X(0)}" y1="${gy}" x2="${X(0)}" y2="${Y(hB)}" stroke="currentColor" stroke-width="1.5"/>`;
+  s+=`<line x1="${X(d)}" y1="${gy}" x2="${X(d)}" y2="${Y(hB-d*t)}" stroke="currentColor" stroke-width="1.5"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(hB)}" x2="${X(d+o)}" y2="${Y(hF)}" stroke="currentColor" stroke-width="2"/>`;
+  s+=`<line x1="${X(d+o)}" y1="${Y(hF)}" x2="${X(d+o)}" y2="${gy}" stroke="currentColor" stroke-dasharray="3 2" opacity=".55"/>`;
+  s+=`<rect x="${X(d-o)}" y="${gy-4}" width="${o*k}" height="4" fill="#c93a2e" opacity=".35"/>`;
+  s+=`<text x="${X(d/2)}" y="${gy+13}" font-size="10" text-anchor="middle" fill="currentColor">深 ${d}m · 高 ${hB}m · 坡20° · 挑 ${o.toFixed(2)}m</text></svg>`;
+  return s;
+}
+function buildExport(filter){
+  const body=document.querySelector('export-sheet .body');
+  body.innerHTML='';
+  const zones=Object.entries(ZONES).filter(([k])=>!filter||k===filter);
+  for(const [zk,z] of zones){
+    const sts=S.stalls.filter(s=>s.zone===zk);
+    const sec=document.createElement('div'); sec.className='zsec';
+    sec.innerHTML=`<h3 style="color:${z.color}">■ ${z.name}（${zk} 区）— ${sts.length} 摊</h3>
+      <p class="hint">按棚架厂商模块目录切分配置；同一配置合并备料。编号清单与坐标供主办方落位。</p>`;
+    const groups={};
+    for(const st of sts){
+      const key=`2×1.5m|${st.d}|${st.h}|${st.back?1:0}`;
+      (groups[key]??={st,ids:[]}).ids.push(st.id);
+    }
+    for(const g of Object.values(groups)){
+      const st=g.st;
+      const div=document.createElement('div'); div.className='cfg';
+      div.innerHTML=`<div class="figs">
+          <figure class="fig" style="margin:0">${svgFront(st)}<figcaption>正立面</figcaption></figure>
+          <figure class="fig" style="margin:0">${svgSide(st)}<figcaption>侧立面 · 棚面投影</figcaption></figure>
+        </div>
+        <div class="meta">
+          <p><b>配置</b>：2×1.5m 宽模块 · 进深 ${st.d}m · 高 ${st.h}m · ${st.back?'带背板':'无背板'} · 棚坡 20° · 外挑 ${st.o.toFixed(2)}m</p>
+          <p><b>数量</b>：${g.ids.length} 摊</p>
+          <div class="idchips">${g.ids.map(i=>`<span>${i}</span>`).join('')}</div>
+        </div>`;
+      sec.appendChild(div);
+    }
+    const row=document.createElement('div'); row.className='btnrow'; row.style.marginTop='8px';
+    const b1=document.createElement('button'); b1.className='btn'; b1.textContent='复制编号清单';
+    b1.onclick=()=>copyText(`${z.name}摊位编号（${sts.length}）\n`+sts.map(s=>s.id).join(' '), '编号清单已复制');
+    const b2=document.createElement('button'); b2.className='btn'; b2.textContent='复制备料 CSV';
+    b2.onclick=()=>{
+      let csv='分区,配置,进深m,高m,背板,棚坡,外挑m,数量,摊位编号\n';
+      for(const g of Object.values(groups)){
+        const st=g.st;
+        csv+=`${z.name},2x1.5m宽模块,${st.d},${st.h},${st.back?'有':'无'},20°,${st.o.toFixed(2)},${g.ids.length},"${g.ids.join(' ')}"\n`;
+      }
+      copyText(csv,'备料 CSV 已复制');
+    };
+    const b3=document.createElement('button'); b3.className='btn'; b3.textContent='复制落位坐标 CSV';
+    b3.onclick=()=>{
+      let csv='编号,分区,区块,排,中心X_m,中心Y_m,宽m,深m\n';
+      for(const st of sts) csv+=`${st.id},${z.name},${st.block},${st.side},${st.cx.toFixed(2)},${st.cy.toFixed(2)},${st.w},${st.d}\n`;
+      copyText(csv,'落位坐标 CSV 已复制');
+    };
+    row.append(b1,b2,b3); sec.appendChild(row);
+    body.appendChild(sec);
+  }
+}
+function copyText(txt,msg){
+  const done=()=>toast(msg);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>{fallback();});
+  }else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();
+  }
+}
+let toastTimer=null;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.style.opacity=1;
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.opacity=0,2200);
+}
+/* ==================== 启动 ==================== */
+genLayout();
+renderSidebar();
+renderLayers();
+$('#btnReset').onclick=()=>{ Object.assign(S.cam,{yaw:0.65,elev:0.92,scale:8.5,px:0,py:0}); S.focus=null; emit('ui'); renderSidebar(); };
+$('#btnSpin').onclick=e=>{ S.spin=!S.spin; e.target.textContent=S.spin?'⏸ 停止':'⟳ 旋转'; };
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+$('#btnExport').onclick=()=>{
+  const sh=document.querySelector('export-sheet'); sh.hidden=false; buildExport(null);
+};
+document.querySelector('export-sheet').innerHTML=`
+  <div class="bar"><h2>分区拼装示意与编号清单</h2>
+    <div class="tabs" id="xtabs"></div>
+    <button class="btn" id="xclose">关闭 Esc</button>
+  </div><div class="body"></div>`;
+{
+  const tabs=document.getElementById('xtabs');
+  const mk=(label,f)=>{
+    const b=document.createElement('button'); b.className='btn tab'; b.textContent=label;
+    b.onclick=()=>{ tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); b.classList.add('on'); buildExport(f); };
+    tabs.appendChild(b); return b;
+  };
+  const all=mk('全部',null); mk('生鲜','A'); mk('熟食','B'); mk('杂货','C');
+  all.classList.add('on');
+  document.getElementById('xclose').onclick=()=>document.querySelector('export-sheet').hidden=true;
+}
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    const sh=document.querySelector('export-sheet');
+    if(!sh.hidden) sh.hidden=true;
+    else if(S.selId){ S.selId=null; emit('ui'); showInspector(); }
+  }
+});
+bus.addEventListener('layout',()=>{ renderSidebar(); });
+</script>
