@@ -1,0 +1,308 @@
+/* ============================================================
+ * 露营搭配协作平台 · 设计令牌（统一变量管理）
+ * 维度：明暗模式 data-theme = light | dark
+ *       门店品牌 data-brand = pine（松野户外）| ember（焰屿营地）
+ * 运行时仅切换 <html> 上的两个属性，所有颜色/圆角/间距即时生效。
+ * ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 品牌色 · 松野户外 PINEWILD（默认） ---------- */
+  --brand-50: #eef7f2;
+  --brand-100: #d7ecdf;
+  --brand-200: #aed9c2;
+  --brand-300: #7cbf9f;
+  --brand-400: #4da37e;
+  --brand-500: #2e7d5b;
+  --brand-600: #256a4c;
+  --brand-700: #1f553e;
+  --brand-800: #1b4433;
+  --brand-900: #16382b;
+  --brand-primary: var(--brand-500);
+  --brand-primary-hover: var(--brand-600);
+  --brand-primary-active: var(--brand-700);
+  --brand-primary-soft: var(--brand-50);
+  --brand-on-primary: #ffffff;
+  --brand-accent: #e0a44a;
+  --brand-accent-strong: #c98a2e;
+  --brand-gradient: linear-gradient(135deg, #2e7d5b 0%, #1f553e 55%, #143528 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(46, 125, 91, 0.12), rgba(224, 164, 74, 0.14));
+  --brand-logo-ink: #f4f7f2;
+  --brand-name: '松野户外';
+  --brand-name-en: 'PINEWILD CAMP';
+
+  /* ---------- 中性色 · 亮色 ---------- */
+  --c-bg: #edf0e9;
+  --c-bg-elev: #f5f7f2;
+  --c-surface: #ffffff;
+  --c-surface-2: #f4f6f0;
+  --c-surface-3: #e9ede2;
+  --c-border: #dce1d4;
+  --c-border-strong: #c6ceba;
+  --c-text: #1c2620;
+  --c-text-2: #4c5951;
+  --c-text-3: #84908a;
+  --c-header-bg: rgba(255, 255, 255, 0.88);
+  --c-sidebar-bg: #17251d;
+  --c-sidebar-text: #d8e4dc;
+  --c-sidebar-text-dim: #8fa89a;
+  --c-sidebar-active-bg: rgba(124, 191, 159, 0.16);
+  --c-sidebar-active-text: #9fdcc0;
+
+  /* ---------- 语义色 ---------- */
+  --c-success: #2f9e63;
+  --c-success-soft: #e3f4eb;
+  --c-warning: #cf8a1d;
+  --c-warning-soft: #faf0da;
+  --c-danger: #d2483c;
+  --c-danger-soft: #fbe7e4;
+  --c-info: #4a7a9b;
+  --c-info-soft: #e5f0f7;
+
+  /* ---------- 品类色（帐篷/睡袋/天幕/炉具） ---------- */
+  --cat-tent: #2e7d5b;
+  --cat-tent-soft: #e2f2ea;
+  --cat-sleep: #3f5d9e;
+  --cat-sleep-soft: #e7ecf7;
+  --cat-tarp: #bd8126;
+  --cat-tarp-soft: #f8efdc;
+  --cat-stove: #c2502e;
+  --cat-stove-soft: #f9e7e0;
+
+  /* ---------- 圆角令牌 ---------- */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* ---------- 间距令牌（4px 基准） ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-1: 0 1px 2px rgba(23, 42, 32, 0.05), 0 2px 8px rgba(23, 42, 32, 0.06);
+  --shadow-2: 0 6px 18px rgba(23, 42, 32, 0.08), 0 2px 6px rgba(23, 42, 32, 0.05);
+  --shadow-3: 0 16px 44px rgba(23, 42, 32, 0.18);
+  --shadow-pop: 0 10px 30px rgba(20, 32, 26, 0.16);
+
+  /* ---------- 布局 / 排版 ---------- */
+  --shell-sidebar-w: 236px;
+  --shell-rail-w: 76px;
+  --topbar-h: 60px;
+  --table-zoom: 1;
+  --font-sans: "Manrope", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ================= 暗色 · 松野 ================= */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand-50: #0e1f17;
+  --brand-100: #143026;
+  --brand-200: #1b4433;
+  --brand-300: #1f553e;
+  --brand-400: #256a4c;
+  --brand-500: #35a06f;
+  --brand-600: #46b483;
+  --brand-700: #5cc094;
+  --brand-800: #74cfa8;
+  --brand-900: #9fdcc0;
+  --brand-primary: var(--brand-500);
+  --brand-primary-hover: var(--brand-600);
+  --brand-primary-active: var(--brand-400);
+  --brand-primary-soft: rgba(92, 192, 148, 0.14);
+  --brand-on-primary: #06130d;
+  --brand-accent: #e8b45c;
+  --brand-accent-strong: #f0c878;
+  --brand-gradient: linear-gradient(135deg, #1d5c44 0%, #123528 60%, #0b1f17 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(92, 192, 148, 0.14), rgba(232, 180, 92, 0.12));
+  --brand-logo-ink: #eaf6ef;
+
+  --c-bg: #0f1411;
+  --c-bg-elev: #151c17;
+  --c-surface: #1a221d;
+  --c-surface-2: #222b25;
+  --c-surface-3: #2c372f;
+  --c-border: #2e3a32;
+  --c-border-strong: #435148;
+  --c-text: #e7ede8;
+  --c-text-2: #b5c2b9;
+  --c-text-3: #7e8c84;
+  --c-header-bg: rgba(15, 20, 17, 0.86);
+  --c-sidebar-bg: #0c120e;
+  --c-sidebar-text: #c4d2c9;
+  --c-sidebar-text-dim: #74867c;
+  --c-sidebar-active-bg: rgba(92, 192, 148, 0.16);
+  --c-sidebar-active-text: #9fdcc0;
+
+  --c-success: #46b981;
+  --c-success-soft: rgba(70, 185, 129, 0.14);
+  --c-warning: #e0a949;
+  --c-warning-soft: rgba(224, 169, 73, 0.15);
+  --c-danger: #ef6f61;
+  --c-danger-soft: rgba(239, 111, 97, 0.15);
+  --c-info: #6fa3c4;
+  --c-info-soft: rgba(111, 163, 196, 0.15);
+
+  --cat-tent: #5cc094;
+  --cat-tent-soft: rgba(92, 192, 148, 0.15);
+  --cat-sleep: #8aa3dd;
+  --cat-sleep-soft: rgba(138, 163, 221, 0.15);
+  --cat-tarp: #e3b25e;
+  --cat-tarp-soft: rgba(227, 178, 94, 0.15);
+  --cat-stove: #ec8a66;
+  --cat-stove-soft: rgba(236, 138, 102, 0.15);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-3: 0 16px 44px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ================= 品牌 · 焰屿营地 EMBER ISLE（亮色） ================= */
+:root[data-brand='ember'] {
+  --brand-50: #fdf1ec;
+  --brand-100: #faddd1;
+  --brand-200: #f3b8a2;
+  --brand-300: #eb8d6c;
+  --brand-400: #e06a45;
+  --brand-500: #c2502e;
+  --brand-600: #a9431f;
+  --brand-700: #8f371a;
+  --brand-800: #742d16;
+  --brand-900: #5c2412;
+  --brand-primary: var(--brand-500);
+  --brand-primary-hover: var(--brand-600);
+  --brand-primary-active: var(--brand-700);
+  --brand-primary-soft: var(--brand-50);
+  --brand-on-primary: #ffffff;
+  --brand-accent: #2f7d86;
+  --brand-accent-strong: #23636b;
+  --brand-gradient: linear-gradient(135deg, #d2603a 0%, #a8401f 55%, #7c2d14 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(194, 80, 46, 0.12), rgba(47, 125, 134, 0.14));
+  --brand-logo-ink: #fff4ee;
+  --brand-name: '焰屿营地';
+  --brand-name-en: 'EMBER ISLE CAMP';
+
+  --c-bg: #f4efea;
+  --c-bg-elev: #f8f4f0;
+  --c-surface: #ffffff;
+  --c-surface-2: #f7f2ed;
+  --c-surface-3: #eee5dc;
+  --c-border: #e3d7cc;
+  --c-border-strong: #d2c1b2;
+  --c-text: #2a1d16;
+  --c-text-2: #5c4a3e;
+  --c-text-3: #948274;
+  --c-header-bg: rgba(255, 255, 255, 0.88);
+  --c-sidebar-bg: #2a1710;
+  --c-sidebar-text: #ecd9cd;
+  --c-sidebar-text-dim: #b0917f;
+  --c-sidebar-active-bg: rgba(235, 141, 108, 0.18);
+  --c-sidebar-active-text: #f3b8a2;
+}
+
+/* ================= 暗色 · 焰屿 ================= */
+:root[data-brand='ember'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand-50: #2a120a;
+  --brand-100: #3a1a0f;
+  --brand-200: #5c2412;
+  --brand-300: #7c2d14;
+  --brand-400: #8f371a;
+  --brand-500: #e07a52;
+  --brand-600: #eb8d6c;
+  --brand-700: #f3b8a2;
+  --brand-800: #f8d3c4;
+  --brand-900: #fbe7df;
+  --brand-primary: var(--brand-500);
+  --brand-primary-hover: var(--brand-600);
+  --brand-primary-active: #cf6640;
+  --brand-primary-soft: rgba(224, 122, 82, 0.15);
+  --brand-on-primary: #2a0f06;
+  --brand-accent: #5fb4bd;
+  --brand-accent-strong: #86cbd3;
+  --brand-gradient: linear-gradient(135deg, #a8401f 0%, #7c2d14 60%, #431a0c 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(224, 122, 82, 0.15), rgba(95, 180, 189, 0.12));
+  --brand-logo-ink: #fff1ea;
+
+  --c-bg: #16100c;
+  --c-bg-elev: #1d1611;
+  --c-surface: #241b15;
+  --c-surface-2: #2e231b;
+  --c-surface-3: #3a2c22;
+  --c-border: #3d2f25;
+  --c-border-strong: #574436;
+  --c-text: #f3e9e1;
+  --c-text-2: #cdb9ab;
+  --c-text-3: #9c8778;
+  --c-header-bg: rgba(22, 16, 12, 0.86);
+  --c-sidebar-bg: #120c08;
+  --c-sidebar-text: #e2cfc2;
+  --c-sidebar-text-dim: #967e6e;
+  --c-sidebar-active-bg: rgba(235, 141, 108, 0.18);
+  --c-sidebar-active-text: #f3b8a2;
+
+  --c-success: #46b981;
+  --c-success-soft: rgba(70, 185, 129, 0.14);
+  --c-warning: #e0a949;
+  --c-warning-soft: rgba(224, 169, 73, 0.15);
+  --c-danger: #ef6f61;
+  --c-danger-soft: rgba(239, 111, 97, 0.16);
+  --c-info: #6fa3c4;
+  --c-info-soft: rgba(111, 163, 196, 0.15);
+
+  --cat-tent: #5cc094;
+  --cat-tent-soft: rgba(92, 192, 148, 0.15);
+  --cat-sleep: #8aa3dd;
+  --cat-sleep-soft: rgba(138, 163, 221, 0.15);
+  --cat-tarp: #e3b25e;
+  --cat-tarp-soft: rgba(227, 178, 94, 0.15);
+  --cat-stove: #ec8a66;
+  --cat-stove-soft: rgba(236, 138, 102, 0.15);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 16px 44px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* 主题切换时的色彩过渡（仅颜色/阴影，避免布局动画） */
+html,
+body,
+.cp-card,
+.cp-surface,
+.el-card,
+.el-table,
+.el-table tr,
+.el-table td,
+.el-table th,
+.el-input__wrapper,
+.el-select__wrapper,
+.el-button,
+.el-tag,
+.el-dialog,
+.el-drawer,
+.el-popover.el-popper,
+.el-menu,
+.cp-nav-item {
+  transition:
+    background-color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}

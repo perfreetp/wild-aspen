@@ -1,0 +1,16 @@
+{
+  "name": "camp-collab-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "搭配协作平台 Node 接口 + SQLite 本地模拟服务",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "seed:reset": "RESET_DB=1 node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

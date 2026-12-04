@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2e7d5b" />
+    <title>野径搭配协作台 · 露营装备门店搭配平台</title>
+    <style>
+      /* 首屏底色，避免暗色主题下白屏闪烁 */
+      html { background: #edf0e9; }
+      html[data-theme='dark'] { background: #0f1411; }
+      html[data-brand='ember']:not([data-theme='dark']) { background: #f4efea; }
+      html[data-brand='ember'][data-theme='dark'] { background: #16100c; }
+    </style>
+    <script>
+      /* 主题/品牌/缩放偏好必须在首次绘制前应用，运行中切换则只改属性、不刷新 */
+      (function () {
+        try {
+          var raw = localStorage.getItem('cp-ui-prefs');
+          var p = raw ? JSON.parse(raw) : {};
+          var theme = p.theme === 'dark' ? 'dark' : 'light';
+          var brand = p.brand === 'ember' ? 'ember' : 'pine';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.setAttribute('data-brand', brand);
+          root.classList.toggle('dark', theme === 'dark');
+          if (p.zoom) root.style.setProperty('--table-zoom', String(p.zoom));
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-brand', 'pine');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-5Klgg0XV.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-DlS6uWfq.js">
+    <link rel="modulepreload" crossorigin href="/assets/element-C2tFxzlb.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C8XzDQNV.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

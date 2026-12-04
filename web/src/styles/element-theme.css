@@ -1,0 +1,204 @@
+/* Element Plus 变量 → 平台设计令牌映射，保证组件随主题/品牌统一变化 */
+
+:root {
+  --el-font-family: var(--font-sans);
+  --el-font-size-base: 14px;
+  --el-border-radius-base: var(--r-md);
+  --el-border-radius-small: var(--r-sm);
+  --el-border-radius-round: var(--r-pill);
+
+  /* 主色跟随品牌 */
+  --el-color-primary: var(--brand-primary);
+  --el-color-primary-light-3: color-mix(in srgb, var(--brand-primary) 72%, var(--c-surface));
+  --el-color-primary-light-5: color-mix(in srgb, var(--brand-primary) 55%, var(--c-surface));
+  --el-color-primary-light-7: color-mix(in srgb, var(--brand-primary) 32%, var(--c-surface));
+  --el-color-primary-light-8: color-mix(in srgb, var(--brand-primary) 22%, var(--c-surface));
+  --el-color-primary-light-9: var(--brand-primary-soft);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--brand-primary) 82%, #000);
+
+  /* 语义色 */
+  --el-color-success: var(--c-success);
+  --el-color-success-light-9: var(--c-success-soft);
+  --el-color-warning: var(--c-warning);
+  --el-color-warning-light-9: var(--c-warning-soft);
+  --el-color-danger: var(--c-danger);
+  --el-color-danger-light-9: var(--c-danger-soft);
+  --el-color-error: var(--c-danger);
+  --el-color-info: var(--c-info);
+  --el-color-info-light-9: var(--c-info-soft);
+
+  /* 文本 */
+  --el-text-color-primary: var(--c-text);
+  --el-text-color-regular: var(--c-text-2);
+  --el-text-color-secondary: var(--c-text-3);
+  --el-text-color-placeholder: var(--c-text-3);
+  --el-text-color-disabled: var(--c-text-3);
+
+  /* 边框 */
+  --el-border-color: var(--c-border);
+  --el-border-color-light: var(--c-border);
+  --el-border-color-lighter: var(--c-border);
+  --el-border-color-extra-light: var(--c-border-strong);
+  --el-border-color-dark: var(--c-border-strong);
+  --el-border-color-darker: var(--c-border-strong);
+
+  /* 填充 / 背景 */
+  --el-fill-color: var(--c-surface-3);
+  --el-fill-color-light: var(--c-surface-2);
+  --el-fill-color-lighter: var(--c-surface-2);
+  --el-fill-color-extra-light: var(--c-surface-2);
+  --el-fill-color-blank: var(--c-surface);
+  --el-bg-color: var(--c-surface);
+  --el-bg-color-page: var(--c-bg);
+  --el-bg-color-overlay: var(--c-surface);
+  --el-mask-color: rgba(15, 23, 19, 0.55);
+  --el-mask-color-extra-light: rgba(15, 23, 19, 0.3);
+
+  --el-box-shadow: var(--shadow-2);
+  --el-box-shadow-light: var(--shadow-1);
+  --el-box-shadow-lighter: var(--shadow-1);
+  --el-box-shadow-dark: var(--shadow-3);
+
+  --el-disabled-bg-color: var(--c-surface-2);
+  --el-disabled-text-color: var(--c-text-3);
+  --el-disabled-border-color: var(--c-border);
+}
+
+/* 暗色下 EP 表格/弹窗等微调 */
+:root[data-theme='dark'] {
+  --el-table-bg-color: var(--c-surface);
+  --el-table-tr-bg-color: var(--c-surface);
+  --el-table-header-bg-color: var(--c-surface-2);
+  --el-table-header-text-color: var(--c-text-2);
+  --el-table-text-color: var(--c-text);
+  --el-table-border-color: var(--c-border);
+  --el-table-row-hover-bg-color: var(--c-surface-2);
+  --el-dialog-bg-color: var(--c-surface);
+  --el-drawer-bg-color: var(--c-surface);
+  --el-popover-bg-color: var(--c-surface);
+  --el-menu-bg-color: transparent;
+  --el-menu-text-color: var(--c-sidebar-text);
+  --el-menu-hover-bg-color: var(--c-sidebar-active-bg);
+  --el-menu-active-color: var(--c-sidebar-active-text);
+}
+
+/* 主按钮文字在浅色品牌色（暗色主题）上改用深色 */
+.el-button--primary {
+  --el-button-text-color: var(--brand-on-primary);
+  --el-button-hover-text-color: var(--brand-on-primary);
+  --el-button-active-text-color: var(--brand-on-primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.el-button--primary.is-plain {
+  --el-button-text-color: var(--brand-primary);
+  --el-button-hover-text-color: var(--brand-on-primary);
+}
+
+/* 输入控件圆角与聚焦环 */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 0 0 1px var(--c-border) inset !important;
+  background-color: var(--c-surface) !important;
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--brand-primary) inset !important;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--brand-primary) inset, 0 0 0 3px var(--brand-primary-soft) !important;
+}
+.el-textarea__inner:focus {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px var(--brand-primary-soft);
+}
+
+/* 卡片 */
+.el-card {
+  border-color: var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  background: var(--c-surface);
+}
+.el-card__header {
+  border-bottom-color: var(--c-border);
+  font-weight: 700;
+}
+
+/* 标签圆角统一 */
+.el-tag {
+  border-radius: var(--r-xs);
+  font-weight: 600;
+  border-width: 1px;
+}
+.el-tag--small {
+  border-radius: var(--r-xs);
+}
+
+/* 对话框 / 抽屉圆角 */
+.el-dialog {
+  border-radius: var(--r-xl) !important;
+  overflow: hidden;
+  background: var(--c-surface);
+}
+.el-drawer {
+  background: var(--c-surface);
+}
+
+/* 表格通用 */
+.el-table {
+  --el-table-border-color: var(--c-border);
+  --el-table-header-bg-color: var(--c-surface-2);
+  --el-table-header-text-color: var(--c-text-2);
+  --el-table-row-hover-bg-color: var(--c-surface-2);
+  color: var(--c-text);
+  font-size: calc(13px * var(--table-zoom, 1));
+}
+.el-table th.el-table__cell {
+  font-weight: 700;
+  font-size: calc(12.5px * var(--table-zoom, 1));
+  letter-spacing: 0.02em;
+}
+.el-table .cell {
+  line-height: 1.5;
+  padding-left: calc(10px * var(--table-zoom, 1));
+  padding-right: calc(10px * var(--table-zoom, 1));
+}
+.el-table .el-table__cell {
+  padding-top: calc(7px * var(--table-zoom, 1));
+  padding-bottom: calc(7px * var(--table-zoom, 1));
+}
+
+/* 滚动条 */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--c-border-strong);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--c-text-3);
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 消息/通知层级 */
+.el-message {
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-pop);
+}
+.el-message-box {
+  border-radius: var(--r-xl);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+}

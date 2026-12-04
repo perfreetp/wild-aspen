@@ -1,0 +1,22 @@
+{
+  "name": "wild-camp-collab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "露营装备门店搭配协作平台 — Vue3 + Element Plus + Node + SQLite",
+  "scripts": {
+    "install:server": "npm install --prefix server",
+    "install:web": "npm install --prefix web",
+    "install:all": "npm run install:server && npm run install:web",
+    "server": "node server/src/index.js",
+    "web:dev": "npm run dev --prefix web",
+    "build:web": "npm run build --prefix web",
+    "dev": "node scripts/dev.mjs",
+    "start": "node server/src/index.js",
+    "verify": "node scripts/verify.mjs",
+    "smoke": "node scripts/smoke-api.mjs",
+    "flow": "node scripts/e2e-flow.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
