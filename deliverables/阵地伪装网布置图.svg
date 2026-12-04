@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <pattern id="netPat" patternUnits="userSpaceOnUse" width="30" height="30">
+      <rect width="30" height="30" fill="#3a4a2c"/>
+      <circle cx="7" cy="8" r="6" fill="#2c3a22" opacity="0.9"/>
+      <circle cx="22" cy="20" r="7" fill="#4d5f33" opacity="0.9"/>
+      <rect x="16" y="4" width="9" height="7" fill="#6b7a3e" opacity="0.85" transform="rotate(18 20 7)"/>
+      <circle cx="6" cy="24" r="4" fill="#232d1b" opacity="0.9"/>
+    </pattern>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d83a2e"/>
+    </marker>
+    <marker id="arrowDark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#33402a"/>
+    </marker>
+    <clipPath id="planClip"><rect x="40" y="92" width="770" height="762" rx="6"/></clipPath>
+  </defs>
+  <style>
+    .sheet-bg{fill:#f7f5ee;}
+    .card{fill:#ffffff;stroke:#c9cdbf;stroke-width:1.2;}
+    .h-title{font-size:26px;font-weight:800;fill:#1c2b18;letter-spacing:2px;}
+    .h-sub{font-size:12.5px;fill:#5a6650;}
+    .sec{font-size:15px;font-weight:800;fill:#1c2b18;}
+    .halo{paint-order:stroke;stroke:#fbfcf7;stroke-width:3.4px;stroke-linejoin:round;}
+    .note{font-size:10.8px;fill:#46513e;}
+  </style>
+
+  <rect class="sheet-bg" x="0" y="0" width="1240" height="900"/>
+  <rect x="14" y="14" width="1212" height="872" fill="none" stroke="#8d9783" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <text x="36" y="46" class="h-title">阵地伪装网布置图</text>
+  <text x="38" y="68" class="h-sub">POSITION CAMOUFLAGE NET LAYOUT PLAN ｜ 产品：衡盾伪装器材厂 HD-LD85 林地数码迷彩伪装网 ｜ 编号 CN-2026-047326 ｜ 成图日期 2026-12-05</text>
+  <text x="1204" y="44" text-anchor="end" font-size="13" font-weight="700" fill="#b3261c">定 稿 · 照 图 架 设</text>
+  <text x="1204" y="66" text-anchor="end" class="h-sub">编制：阵地伪装组（伪装网布置仿真系统生成）</text>
+
+  <!-- 平面图框 -->
+  <rect x="40" y="92" width="770" height="762" rx="6" fill="#fbfcf7" stroke="#b9c0ae" stroke-width="1.4"/>
+  <g clip-path="url(#planClip)">
+    <line x1="79" y1="828" x2="79" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="814" x2="765" y2="814" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="817.5" font-size="10" fill="#8a9384" text-anchor="end">N-12</text><line x1="135" y1="828" x2="135" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="758" x2="765" y2="758" stroke="#dfe6da" stroke-width="1"/><line x1="191" y1="828" x2="191" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="702" x2="765" y2="702" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="705.5" font-size="10" fill="#8a9384" text-anchor="end">N-8</text><line x1="247" y1="828" x2="247" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="646" x2="765" y2="646" stroke="#dfe6da" stroke-width="1"/><line x1="303" y1="828" x2="303" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="590" x2="765" y2="590" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="593.5" font-size="10" fill="#8a9384" text-anchor="end">N-4</text><line x1="359" y1="828" x2="359" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="534" x2="765" y2="534" stroke="#dfe6da" stroke-width="1"/><line x1="415" y1="828" x2="415" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="478" x2="765" y2="478" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="481.5" font-size="10" fill="#8a9384" text-anchor="end">N0</text><line x1="471" y1="828" x2="471" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="422" x2="765" y2="422" stroke="#dfe6da" stroke-width="1"/><line x1="527" y1="828" x2="527" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="366" x2="765" y2="366" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="369.5" font-size="10" fill="#8a9384" text-anchor="end">N4</text><line x1="583" y1="828" x2="583" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="310" x2="765" y2="310" stroke="#dfe6da" stroke-width="1"/><line x1="639" y1="828" x2="639" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="254" x2="765" y2="254" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="257.5" font-size="10" fill="#8a9384" text-anchor="end">N8</text><line x1="695" y1="828" x2="695" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="198" x2="765" y2="198" stroke="#dfe6da" stroke-width="1"/><line x1="751" y1="828" x2="751" y2="128" stroke="#dfe6da" stroke-width="1"/><line x1="65" y1="142" x2="765" y2="142" stroke="#dfe6da" stroke-width="1"/><text x="47.80000000000001" y="145.5" font-size="10" fill="#8a9384" text-anchor="end">N12</text><text x="65" y="843.2" font-size="10" fill="#8a9384">E 东向（米）</text><text x="47.80000000000001" y="125.19999999999999" font-size="10" fill="#8a9384" text-anchor="end">N 北向</text>
+    
+    <g>
+      <rect x="205.0" y="284.8" width="128.8" height="128.8" rx="3"
+        fill="#2f6b46" fill-opacity="0.3" stroke="#2f6b46" stroke-width="1.2" />
+      <text class="halo" x="209.0" y="297.8" font-size="10.5" font-weight="600"
+        fill="#33402a">T01 油松</text>
+      
+    </g>
+    <g>
+      <rect x="501.8" y="262.4" width="140.0" height="140.0" rx="3"
+        fill="#2f6b46" fill-opacity="0.3" stroke="#2f6b46" stroke-width="1.2" />
+      <text class="halo" x="505.8" y="275.4" font-size="10.5" font-weight="600"
+        fill="#33402a">T02 油松</text>
+      
+    </g>
+    <g>
+      <rect x="160.2" y="447.2" width="145.6" height="145.6" rx="3"
+        fill="#6f9440" fill-opacity="0.3" stroke="#6f9440" stroke-width="1.2" />
+      <text class="halo" x="164.2" y="460.2" font-size="10.5" font-weight="600"
+        fill="#33402a">T03 小叶杨</text>
+      
+    </g>
+    <g>
+      <rect x="538.2" y="489.2" width="134.4" height="134.4" rx="3"
+        fill="#6f9440" fill-opacity="0.3" stroke="#6f9440" stroke-width="1.2" />
+      <text class="halo" x="542.2" y="502.2" font-size="10.5" font-weight="600"
+        fill="#33402a">T04 国槐</text>
+      
+    </g>
+    <g>
+      <rect x="311.4" y="206.4" width="123.2" height="123.2" rx="3"
+        fill="#2f6b46" fill-opacity="0.3" stroke="#2f6b46" stroke-width="1.2" />
+      <text class="halo" x="315.4" y="219.4" font-size="10.5" font-weight="600"
+        fill="#33402a">T05 油松</text>
+      
+    </g>
+    <g>
+      <rect x="384.2" y="615.2" width="128.8" height="128.8" rx="3"
+        fill="#6f9440" fill-opacity="0.3" stroke="#6f9440" stroke-width="1.2" />
+      <text class="halo" x="388.2" y="628.2" font-size="10.5" font-weight="600"
+        fill="#33402a">T06 旱柳</text>
+      
+    </g>
+    <g>
+      <rect x="140.6" y="231.6" width="112.0" height="112.0" rx="3"
+        fill="#2f6b46" fill-opacity="0.3" stroke="#2f6b46" stroke-width="1.2" />
+      <text class="halo" x="144.6" y="244.6" font-size="10.5" font-weight="600"
+        fill="#33402a">T07 油松</text>
+      
+    </g>
+    <g>
+      <rect x="583.0" y="382.8" width="123.2" height="123.2" rx="3"
+        fill="#6f9440" fill-opacity="0.3" stroke="#6f9440" stroke-width="1.2" />
+      <text class="halo" x="587.0" y="395.8" font-size="10.5" font-weight="600"
+        fill="#33402a">T08 加杨</text>
+      
+    </g>
+    <g>
+      <rect x="329.6" y="391.2" width="42.0" height="42.0" rx="3"
+        fill="#8a9a45" fill-opacity="0.5" stroke="#8a9a45" stroke-width="1.2" />
+      <text class="halo" x="333.6" y="404.2" font-size="10.5" font-weight="600"
+        fill="#33402a">S01 荆条灌丛</text>
+      
+    </g>
+    <g>
+      <rect x="468.2" y="517.2" width="44.8" height="44.8" rx="3"
+        fill="#b39a44" fill-opacity="0.5" stroke="#b39a44" stroke-width="1.2" />
+      <text class="halo" x="472.2" y="530.2" font-size="10.5" font-weight="600"
+        fill="#33402a">S02 酸枣灌丛</text>
+      
+    </g>
+    <g>
+      <rect x="311.4" y="520.0" width="50.4" height="50.4" rx="3"
+        fill="#7c8f63" fill-opacity="0.5" stroke="#7c8f63" stroke-width="1.2" />
+      <text class="halo" x="315.4" y="533.0" font-size="10.5" font-weight="600"
+        fill="#33402a">S03 杂灌丛</text>
+      
+    </g>
+    <g>
+      <rect x="462.6" y="378.0" width="47.6" height="47.6" rx="3"
+        fill="#8a9a45" fill-opacity="0.5" stroke="#d83a2e" stroke-width="2.6" stroke-dasharray="7 4"/>
+      <text class="halo" x="466.6" y="391.0" font-size="12" font-weight="800"
+        fill="#b3261c">S04 荆条灌丛</text>
+      <circle cx="486.4" cy="401.8" r="4.5" fill="#e08a1e" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="412.2" y="364.6" width="39.2" height="39.2" rx="3"
+        fill="#8a9a45" fill-opacity="0.5" stroke="#8a9a45" stroke-width="1.2" />
+      <text class="halo" x="416.2" y="377.6" font-size="10.5" font-weight="600"
+        fill="#33402a">S05 荆条灌丛</text>
+      <circle cx="431.8" cy="384.2" r="4.5" fill="#2f6fb0" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="500.4" y="431.8" width="47.6" height="47.6" rx="3"
+        fill="#b39a44" fill-opacity="0.5" stroke="#b39a44" stroke-width="1.2" />
+      <text class="halo" x="504.4" y="444.8" font-size="10.5" font-weight="600"
+        fill="#33402a">S06 柠条灌丛</text>
+      <circle cx="524.2" cy="455.6" r="4.5" fill="#2f6fb0" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="269.4" y="466.8" width="56.0" height="56.0" rx="3"
+        fill="#7c8f63" fill-opacity="0.5" stroke="#7c8f63" stroke-width="1.2" />
+      <text class="halo" x="273.4" y="479.8" font-size="10.5" font-weight="600"
+        fill="#33402a">S07 杂灌丛</text>
+      <circle cx="297.4" cy="494.8" r="4.5" fill="#2f6fb0" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="444.4" y="555.0" width="42.0" height="42.0" rx="3"
+        fill="#8a9a45" fill-opacity="0.5" stroke="#8a9a45" stroke-width="1.2" />
+      <text class="halo" x="448.4" y="568.0" font-size="10.5" font-weight="600"
+        fill="#33402a">S08 荆条灌丛</text>
+      <circle cx="465.4" cy="576.0" r="4.5" fill="#2f6fb0" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="359.0" y="340.8" width="44.8" height="44.8" rx="3"
+        fill="#b39a44" fill-opacity="0.5" stroke="#b39a44" stroke-width="1.2" />
+      <text class="halo" x="363.0" y="353.8" font-size="10.5" font-weight="600"
+        fill="#33402a">S09 酸枣灌丛</text>
+      <circle cx="381.4" cy="363.2" r="4.5" fill="#2f6fb0" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g>
+      <rect x="507.4" y="346.4" width="61.6" height="61.6" rx="3"
+        fill="#7c8f63" fill-opacity="0.5" stroke="#7c8f63" stroke-width="1.2" />
+      <text class="halo" x="511.4" y="359.4" font-size="10.5" font-weight="600"
+        fill="#33402a">S10 杂灌丛</text>
+      
+    </g>
+    
+    <g opacity="0.9">
+      <line x1="189.3" y1="703.7" x2="367.5" y2="525.5"
+        stroke="#3d6ea8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 189.3 696.7 L 196.3 708.7 L 182.3 708.7 Z"
+        fill="#3d6ea8" stroke="#1d3c66" stroke-width="1"/>
+      <text class="halo" x="198.3" y="707.7" font-size="10.5" fill="#1d3c66" font-weight="700" text-anchor="start">PH-NE 045°</text>
+    </g>
+    <g opacity="0.9">
+      <line x1="415.0" y1="797.2" x2="415.0" y2="545.2"
+        stroke="#3d6ea8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 415.0 790.2 L 422.0 802.2 L 408.0 802.2 Z"
+        fill="#3d6ea8" stroke="#1d3c66" stroke-width="1"/>
+      <text class="halo" x="424.0" y="801.2" font-size="10.5" fill="#1d3c66" font-weight="700" text-anchor="start">PH-N 000°</text>
+    </g>
+    <g opacity="0.9">
+      <line x1="96.0" y1="465.7" x2="348.0" y2="465.7"
+        stroke="#3d6ea8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 96.0 458.7 L 103.0 470.7 L 89.0 470.7 Z"
+        fill="#3d6ea8" stroke="#1d3c66" stroke-width="1"/>
+      <text class="halo" x="87.0" y="469.7" font-size="10.5" fill="#1d3c66" font-weight="700" text-anchor="end">PH-E 090°</text>
+    </g>
+    <g opacity="0.9">
+      <line x1="189.3" y1="252.3" x2="367.5" y2="430.5"
+        stroke="#3d6ea8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 189.3 245.3 L 196.3 257.3 L 182.3 257.3 Z"
+        fill="#3d6ea8" stroke="#1d3c66" stroke-width="1"/>
+      <text class="halo" x="198.3" y="256.3" font-size="10.5" fill="#1d3c66" font-weight="700" text-anchor="start">PH-SE 135°</text>
+    </g>
+    <g opacity="0.9">
+      <line x1="426.8" y1="159.0" x2="426.8" y2="411.0"
+        stroke="#3d6ea8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 426.8 152.0 L 433.8 164.0 L 419.8 164.0 Z"
+        fill="#3d6ea8" stroke="#1d3c66" stroke-width="1"/>
+      <text class="halo" x="435.8" y="163.0" font-size="10.5" fill="#1d3c66" font-weight="700" text-anchor="start">PH-S 180°</text>
+    </g>
+    <g opacity="0.9">
+      <line x1="734.0" y1="490.3" x2="482.0" y2="490.3"
+        stroke="#3d6ea8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <path d="M 734.0 483.3 L 741.0 495.3 L 727.0 495.3 Z"
+        fill="#3d6ea8" stroke="#1d3c66" stroke-width="1"/>
+      <text class="halo" x="725.0" y="494.3" font-size="10.5" fill="#1d3c66" font-weight="700" text-anchor="end">PH-W 270°</text>
+    </g>
+    <polygon points="317.0,562.0 415.0,562.0 513.0,562.0 513.0,410.8 415.0,394.0 317.0,394.0" fill="url(#netPat)" fill-opacity="0.72" stroke="#24401f" stroke-width="2.6" stroke-linejoin="round"/>
+    <polyline points="373.0,562.0 373.0,557.8 373.0,553.6 373.0,549.4 373.0,545.2 373.1,541.0 373.1,536.8 373.1,532.6 373.1,528.4 373.1,524.2 373.1,520.0 373.1,515.8 373.1,511.6 373.1,507.4 373.1,503.2 373.2,499.0 373.2,494.8 373.2,490.6 373.2,486.4 373.2,482.2 373.2,478.0 373.2,473.8 373.2,469.6 373.2,465.4 373.2,461.2 373.3,457.0 373.3,452.8 373.3,448.6 373.3,444.4 373.3,440.2 373.3,436.0 373.3,431.8 373.3,427.6 373.3,423.4 373.3,419.2 373.4,415.0 373.4,410.8 373.4,406.6 373.4,402.4 373.4,398.2 373.4,394.0" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.92"/><polyline points="429.0,562.0 429.0,557.9 429.0,553.7 429.0,549.6 429.1,545.5 429.1,541.3 429.1,537.2 429.1,533.0 429.1,528.9 429.1,524.8 429.2,520.6 429.2,516.5 429.2,512.4 429.2,508.2 429.2,504.1 429.2,499.9 429.2,495.8 429.3,491.7 429.3,487.5 429.3,483.4 429.3,479.3 429.3,475.1 429.3,471.0 429.3,466.8 429.4,462.7 429.4,458.6 429.4,454.4 429.4,450.3 429.4,446.2 429.4,442.0 429.5,437.9 429.5,433.7 429.5,429.6 429.5,425.5 429.5,421.3 429.5,417.2 429.5,413.1 429.6,408.9 429.6,404.8 429.6,400.6 429.6,396.5" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.92"/><polyline points="485.0,562.0 485.0,558.1 485.0,554.2 485.0,550.3 485.0,546.4 485.0,542.5 485.0,538.6 485.0,534.7 485.0,530.8 485.0,526.9 485.1,523.0 485.1,519.1 485.1,515.2 485.1,511.3 485.1,507.4 485.1,503.5 485.1,499.6 485.1,495.7 485.1,491.8 485.1,487.9 485.1,484.0 485.1,480.1 485.1,476.2 485.1,472.3 485.1,468.4 485.1,464.5 485.1,460.6 485.1,456.7 485.1,452.8 485.1,448.9 485.2,445.0 485.2,441.1 485.2,437.2 485.2,433.3 485.2,429.4 485.2,425.5 485.2,421.6 485.2,417.7 485.2,413.8 485.2,409.9 485.2,406.0" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.92"/><polyline points="317.0,506.0 321.9,506.0 326.8,506.0 331.7,506.0 336.6,506.0 341.6,506.0 346.5,506.0 351.4,506.0 356.3,506.0 361.2,506.0 366.1,506.0 371.0,506.0 375.9,506.0 380.9,506.0 385.8,506.0 390.7,506.0 395.6,506.0 400.5,506.0 405.4,506.0 410.3,506.0 415.2,506.0 420.1,506.3 425.0,506.6 429.9,506.9 434.8,507.2 439.7,507.4 444.6,507.7 449.5,508.0 454.3,508.3 459.2,508.5 464.1,508.8 469.0,509.1 473.9,509.4 478.8,509.7 483.7,509.9 488.6,510.2 493.4,510.5 498.3,510.8 503.2,511.0 508.1,511.3 513.0,511.6" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.92"/><polyline points="317.0,450.0 321.9,450.0 326.8,450.0 331.8,450.0 336.7,450.0 341.6,450.0 346.5,450.0 351.5,450.0 356.4,450.0 361.3,450.0 366.2,450.0 371.2,450.0 376.1,450.0 381.0,450.0 385.9,450.0 390.9,450.0 395.8,450.0 400.7,450.0 405.6,450.0 410.6,450.0 415.5,450.1 420.3,450.6 425.2,451.2 430.1,451.7 435.0,452.3 439.9,452.9 444.7,453.4 449.6,454.0 454.5,454.5 459.4,455.1 464.2,455.6 469.1,456.2 474.0,456.8 478.9,457.3 483.7,457.9 488.6,458.4 493.5,459.0 498.4,459.5 503.2,460.1 508.1,460.6 513.0,461.2" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="6 5" opacity="0.92"/><polyline points="345.0,562.0 345.0,557.8 345.0,553.6 345.0,549.4 345.0,545.2 345.0,541.0 345.0,536.8 345.0,532.6 345.0,528.4 345.0,524.2 345.1,520.0 345.1,515.8 345.1,511.6 345.1,507.4 345.1,503.2 345.1,499.0 345.1,494.8 345.1,490.6 345.1,486.4 345.1,482.2 345.1,478.0 345.1,473.8 345.1,469.6 345.1,465.4 345.1,461.2 345.1,457.0 345.1,452.8 345.1,448.6 345.1,444.4 345.1,440.2 345.2,436.0 345.2,431.8 345.2,427.6 345.2,423.4 345.2,419.2 345.2,415.0 345.2,410.8 345.2,406.6 345.2,402.4 345.2,398.2 345.2,394.0" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="401.0,562.0 401.0,557.8 401.0,553.6 401.0,549.4 401.1,545.2 401.1,541.0 401.1,536.8 401.1,532.6 401.1,528.4 401.1,524.2 401.2,520.0 401.2,515.8 401.2,511.6 401.2,507.4 401.2,503.2 401.2,499.0 401.2,494.8 401.3,490.6 401.3,486.4 401.3,482.2 401.3,478.0 401.3,473.8 401.3,469.6 401.4,465.4 401.4,461.2 401.4,457.0 401.4,452.8 401.4,448.6 401.4,444.4 401.4,440.2 401.5,436.0 401.5,431.8 401.5,427.6 401.5,423.4 401.5,419.2 401.5,415.0 401.6,410.8 401.6,406.6 401.6,402.4 401.6,398.2 401.6,394.0" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="457.0,562.0 457.0,558.0 457.0,554.0 457.0,549.9 457.0,545.9 457.1,541.9 457.1,537.9 457.1,533.9 457.1,529.9 457.1,525.8 457.1,521.8 457.1,517.8 457.1,513.8 457.1,509.8 457.1,505.7 457.2,501.7 457.2,497.7 457.2,493.7 457.2,489.7 457.2,485.7 457.2,481.6 457.2,477.6 457.2,473.6 457.2,469.6 457.2,465.6 457.3,461.5 457.3,457.5 457.3,453.5 457.3,449.5 457.3,445.5 457.3,441.5 457.3,437.4 457.3,433.4 457.3,429.4 457.3,425.4 457.4,421.4 457.4,417.3 457.4,413.3 457.4,409.3 457.4,405.3 457.4,401.3" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="317.0,534.0 321.9,534.0 326.8,534.0 331.7,534.0 336.6,534.0 341.5,534.0 346.4,534.0 351.3,534.0 356.2,534.0 361.2,534.0 366.1,534.0 371.0,534.0 375.9,534.0 380.8,534.0 385.7,534.0 390.6,534.0 395.5,534.0 400.4,534.0 405.3,534.0 410.2,534.0 415.1,534.0 420.0,534.2 424.9,534.3 429.8,534.4 434.7,534.6 439.6,534.7 444.5,534.9 449.4,535.0 454.3,535.1 459.2,535.3 464.1,535.4 469.0,535.5 473.8,535.7 478.7,535.8 483.6,536.0 488.5,536.1 493.4,536.2 498.3,536.4 503.2,536.5 508.1,536.7 513.0,536.8" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="317.0,478.0 321.9,478.0 326.8,478.0 331.8,478.0 336.7,478.0 341.6,478.0 346.5,478.0 351.4,478.0 356.3,478.0 361.3,478.0 366.2,478.0 371.1,478.0 376.0,478.0 380.9,478.0 385.9,478.0 390.8,478.0 395.7,478.0 400.6,478.0 405.5,478.0 410.4,478.0 415.4,478.1 420.2,478.5 425.1,478.9 430.0,479.3 434.9,479.7 439.8,480.1 444.6,480.6 449.5,481.0 454.4,481.4 459.3,481.8 464.2,482.2 469.1,482.6 473.9,483.1 478.8,483.5 483.7,483.9 488.6,484.3 493.5,484.7 498.4,485.1 503.2,485.6 508.1,486.0 513.0,486.4" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="317.0,422.0 321.9,422.0 326.9,422.0 331.8,422.0 336.7,422.0 341.6,422.0 346.6,422.0 351.5,422.0 356.4,422.0 361.4,422.0 366.3,422.0 371.2,422.0 376.2,422.0 381.1,422.0 386.0,422.0 390.9,422.0 395.9,422.0 400.8,422.0 405.7,422.0 410.7,422.0 415.6,422.1 420.5,422.8 425.3,423.5 430.2,424.2 435.1,424.9 439.9,425.6 444.8,426.3 449.7,427.0 454.6,427.7 459.4,428.4 464.3,429.1 469.2,429.7 474.0,430.4 478.9,431.1 483.8,431.8 488.6,432.5 493.5,433.2 498.4,433.9 503.3,434.6 508.1,435.3 513.0,436.0" fill="none" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="331.0,562.0 331.0,557.8 331.0,553.6 331.0,549.4 331.0,545.2 331.0,541.0 331.0,536.8 331.0,532.6 331.0,528.4 331.0,524.2 331.0,520.0 331.0,515.8 331.0,511.6 331.0,507.4 331.0,503.2 331.0,499.0 331.0,494.8 331.0,490.6 331.0,486.4 331.0,482.2 331.1,478.0 331.1,473.8 331.1,469.6 331.1,465.4 331.1,461.2 331.1,457.0 331.1,452.8 331.1,448.6 331.1,444.4 331.1,440.2 331.1,436.0 331.1,431.8 331.1,427.6 331.1,423.4 331.1,419.2 331.1,415.0 331.1,410.8 331.1,406.6 331.1,402.4 331.1,398.2 331.1,394.0" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="387.0,562.0 387.0,557.8 387.0,553.6 387.0,549.4 387.1,545.2 387.1,541.0 387.1,536.8 387.1,532.6 387.1,528.4 387.1,524.2 387.1,520.0 387.1,515.8 387.2,511.6 387.2,507.4 387.2,503.2 387.2,499.0 387.2,494.8 387.2,490.6 387.2,486.4 387.2,482.2 387.3,478.0 387.3,473.8 387.3,469.6 387.3,465.4 387.3,461.2 387.3,457.0 387.3,452.8 387.3,448.6 387.4,444.4 387.4,440.2 387.4,436.0 387.4,431.8 387.4,427.6 387.4,423.4 387.4,419.2 387.4,415.0 387.5,410.8 387.5,406.6 387.5,402.4 387.5,398.2 387.5,394.0" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="443.0,562.0 443.0,557.9 443.0,553.8 443.0,549.8 443.1,545.7 443.1,541.6 443.1,537.5 443.1,533.5 443.1,529.4 443.1,525.3 443.1,521.2 443.1,517.1 443.2,513.1 443.2,509.0 443.2,504.9 443.2,500.8 443.2,496.8 443.2,492.7 443.2,488.6 443.2,484.5 443.3,480.4 443.3,476.4 443.3,472.3 443.3,468.2 443.3,464.1 443.3,460.1 443.3,456.0 443.3,451.9 443.4,447.8 443.4,443.7 443.4,439.7 443.4,435.6 443.4,431.5 443.4,427.4 443.4,423.4 443.4,419.3 443.5,415.2 443.5,411.1 443.5,407.0 443.5,403.0 443.5,398.9" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="499.0,562.0 499.0,558.2 499.0,554.3 499.0,550.5 499.0,546.6 499.0,542.8 499.0,539.0 499.0,535.1 499.0,531.3 499.0,527.4 499.0,523.6 499.0,519.8 499.0,515.9 499.0,512.1 499.0,508.2 499.0,504.4 499.0,500.6 499.0,496.7 499.0,492.9 499.0,489.0 499.1,485.2 499.1,481.4 499.1,477.5 499.1,473.7 499.1,469.9 499.1,466.0 499.1,462.2 499.1,458.3 499.1,454.5 499.1,450.7 499.1,446.8 499.1,443.0 499.1,439.1 499.1,435.3 499.1,431.5 499.1,427.6 499.1,423.8 499.1,419.9 499.1,416.1 499.1,412.3 499.1,408.4" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="317.0,520.0 321.9,520.0 326.8,520.0 331.7,520.0 336.6,520.0 341.5,520.0 346.5,520.0 351.4,520.0 356.3,520.0 361.2,520.0 366.1,520.0 371.0,520.0 375.9,520.0 380.8,520.0 385.7,520.0 390.6,520.0 395.5,520.0 400.5,520.0 405.4,520.0 410.3,520.0 415.2,520.0 420.1,520.2 425.0,520.4 429.8,520.7 434.7,520.9 439.6,521.1 444.5,521.3 449.4,521.5 454.3,521.7 459.2,521.9 464.1,522.1 469.0,522.3 473.9,522.5 478.8,522.7 483.7,522.9 488.5,523.2 493.4,523.4 498.3,523.6 503.2,523.8 508.1,524.0 513.0,524.2" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="317.0,464.0 321.9,464.0 326.8,464.0 331.8,464.0 336.7,464.0 341.6,464.0 346.5,464.0 351.4,464.0 356.4,464.0 361.3,464.0 366.2,464.0 371.1,464.0 376.1,464.0 381.0,464.0 385.9,464.0 390.8,464.0 395.7,464.0 400.7,464.0 405.6,464.0 410.5,464.0 415.4,464.1 420.3,464.6 425.2,465.0 430.0,465.5 434.9,466.0 439.8,466.5 444.7,467.0 449.6,467.5 454.4,468.0 459.3,468.4 464.2,468.9 469.1,469.4 474.0,469.9 478.8,470.4 483.7,470.9 488.6,471.4 493.5,471.9 498.4,472.3 503.2,472.8 508.1,473.3 513.0,473.8" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/><polyline points="317.0,408.0 321.9,408.0 326.9,408.0 331.8,408.0 336.7,408.0 341.7,408.0 346.6,408.0 351.5,408.0 356.5,408.0 361.4,408.0 366.3,408.0 371.3,408.0 376.2,408.0 381.1,408.0 386.1,408.0 391.0,408.0 395.9,408.0 400.9,408.0 405.8,408.0 410.7,408.0 415.6,408.1 420.5,408.9 425.4,409.6 430.2,410.4 435.1,411.2 440.0,411.9 444.9,412.7 449.7,413.5 454.6,414.2 459.5,415.0 464.3,415.8 469.2,416.5 474.1,417.3 478.9,418.0 483.8,418.8 488.7,419.6 493.5,420.3 498.4,421.1 503.3,421.9 508.1,422.6 513.0,423.4" fill="none" stroke="#ff8a3d" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.92"/>
+    
+    <g>
+      <circle cx="513.0" cy="394.0" r="8" fill="none" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <line x1="513.0" y1="394.0" x2="513.0" y2="410.8"
+        stroke="#d83a2e" stroke-width="2.6" marker-end="url(#arrowRed)"/>
+      <polyline points="519.0,404.8 548,330 560,330" fill="none" stroke="#d83a2e" stroke-width="1.3"/>
+      <rect x="560" y="300" width="238" height="46" rx="7" fill="#fff5f3" stroke="#d83a2e" stroke-width="1.4"/>
+      <text x="572" y="320" font-size="12" font-weight="800" fill="#b3261c">P-NE 向南挪 0.60m</text>
+      <text x="572" y="338" font-size="10.5" fill="#7a2a22">E3.50 / N3.00 → E3.50 / N2.40</text>
+    </g>
+    
+    <g>
+      <circle cx="317.0" cy="394.0" r="7.5" fill="#ffffff" stroke="#1f3a1f" stroke-width="2.4"/>
+      <circle cx="317.0" cy="394.0" r="2.4" fill="#1f3a1f"/>
+      <text class="halo" x="305.0" y="382.0" font-size="12" font-weight="800" fill="#16301a" text-anchor="end">P-NW</text>
+      <text class="halo" x="305.0" y="395.0" font-size="9.8" fill="#16301a" text-anchor="end">H2.50m</text>
+    </g>
+    <g>
+      <circle cx="513.0" cy="410.8" r="7.5" fill="#ffffff" stroke="#d83a2e" stroke-width="2.4"/>
+      <circle cx="513.0" cy="410.8" r="2.4" fill="#d83a2e"/>
+      <text class="halo" x="526.0" y="396.8" font-size="12" font-weight="800" fill="#b3261c" text-anchor="start">P-NE ●</text>
+      <text class="halo" x="526.0" y="409.8" font-size="9.8" fill="#16301a" text-anchor="start">H2.50m</text>
+    </g>
+    <g>
+      <circle cx="513.0" cy="562.0" r="7.5" fill="#ffffff" stroke="#1f3a1f" stroke-width="2.4"/>
+      <circle cx="513.0" cy="562.0" r="2.4" fill="#1f3a1f"/>
+      <text class="halo" x="525.0" y="582.0" font-size="12" font-weight="800" fill="#16301a" text-anchor="start">P-SE</text>
+      <text class="halo" x="525.0" y="595.0" font-size="9.8" fill="#16301a" text-anchor="start">H2.50m</text>
+    </g>
+    <g>
+      <circle cx="317.0" cy="562.0" r="7.5" fill="#ffffff" stroke="#1f3a1f" stroke-width="2.4"/>
+      <circle cx="317.0" cy="562.0" r="2.4" fill="#1f3a1f"/>
+      <text class="halo" x="305.0" y="582.0" font-size="12" font-weight="800" fill="#16301a" text-anchor="end">P-SW</text>
+      <text class="halo" x="305.0" y="595.0" font-size="9.8" fill="#16301a" text-anchor="end">H2.50m</text>
+    </g>
+    <g>
+      <circle cx="415.0" cy="394.0" r="7.5" fill="#ffffff" stroke="#1f3a1f" stroke-width="2.4"/>
+      <circle cx="415.0" cy="394.0" r="2.4" fill="#1f3a1f"/>
+      <text class="halo" x="415.0" y="379.0" font-size="12" font-weight="800" fill="#16301a" text-anchor="middle">P-NM</text>
+      <text class="halo" x="415.0" y="392.0" font-size="9.8" fill="#16301a" text-anchor="middle">H2.50m</text>
+    </g>
+    <g>
+      <circle cx="415.0" cy="562.0" r="7.5" fill="#ffffff" stroke="#1f3a1f" stroke-width="2.4"/>
+      <circle cx="415.0" cy="562.0" r="2.4" fill="#1f3a1f"/>
+      <text class="halo" x="415.0" y="584.0" font-size="12" font-weight="800" fill="#16301a" text-anchor="middle">P-SM</text>
+      <text class="halo" x="415.0" y="597.0" font-size="9.8" fill="#16301a" text-anchor="middle">H2.50m</text>
+    </g>
+    <!-- 坡向箭头 -->
+    <line x1="205.0" y1="296.0" x2="153.5" y2="347.5" stroke="#33402a" stroke-width="2" marker-end="url(#arrowDark)"/>
+    <text class="halo" x="57.5" y="365.5" font-size="11.5" font-weight="700" fill="#33402a">坡向 225°（西南）坡度 5.2%</text>
+    <!-- 指北针 -->
+    <g transform="translate(760,140)">
+      <circle r="22" fill="#ffffff" fill-opacity="0.92" stroke="#33402a" stroke-width="1.4"/>
+      <path d="M0,-16 L6,8 L0,3 L-6,8 Z" fill="#1c2b18"/>
+      <text x="0" y="-24" text-anchor="middle" font-size="13" font-weight="800" fill="#1c2b18">N</text>
+    </g>
+    <!-- 比例尺（底部居中偏右） -->
+    <g transform="translate(430,820)">
+      <rect x="0" y="0" width="140" height="8" fill="#1c2b18"/>
+      <rect x="140" y="0" width="140" height="8" fill="#ffffff" stroke="#1c2b18" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#1c2b18"/>
+      <line x1="140" y1="0" x2="140" y2="14" stroke="#1c2b18"/>
+      <line x1="280" y1="0" x2="280" y2="14" stroke="#1c2b18"/>
+      <text x="0" y="27" font-size="11" fill="#1c2b18">0</text>
+      <text x="134" y="27" font-size="11" fill="#1c2b18">5</text>
+      <text x="266" y="27" font-size="11" fill="#1c2b18">10 m</text>
+    </g>
+  </g>
+  <text x="52" y="112" font-size="12.5" font-weight="700" fill="#1c2b18">现地勘察复原平面图（坐标单位 m，E 东 / N 北，比例约 1:36）</text>
+
+  <!-- 图例 -->
+  <g transform="translate(52,128)">
+    <rect x="0" y="0" width="300" height="140" rx="6" fill="#ffffff" fill-opacity="0.94" stroke="#c9cdbf"/>
+    <text x="12" y="20" font-size="12.5" font-weight="800" fill="#1c2b18">图例</text>
+    <g transform="translate(12,40)"><g transform="translate(0,0)"><rect x="0" y="-9" width="14" height="14" rx="2" fill="#2f6b46" fill-opacity="0.6" stroke="#2f6b46"/>
+      <text x="20" y="3" font-size="11" fill="#2c3527">油松·常绿乔木</text></g><g transform="translate(0,18)"><rect x="0" y="-9" width="14" height="14" rx="2" fill="#6f9440" fill-opacity="0.6" stroke="#6f9440"/>
+      <text x="20" y="3" font-size="11" fill="#2c3527">杨槐·落叶乔木</text></g><g transform="translate(0,36)"><rect x="0" y="-9" width="14" height="14" rx="2" fill="#8a9a45" fill-opacity="0.6" stroke="#8a9a45"/>
+      <text x="20" y="3" font-size="11" fill="#2c3527">荆条·橄榄绿灌</text></g><g transform="translate(0,54)"><rect x="0" y="-9" width="14" height="14" rx="2" fill="#b39a44" fill-opacity="0.6" stroke="#b39a44"/>
+      <text x="20" y="3" font-size="11" fill="#2c3527">酸枣·赭黄灌</text></g><g transform="translate(0,72)"><rect x="0" y="-9" width="14" height="14" rx="2" fill="#7c8f63" fill-opacity="0.6" stroke="#7c8f63"/>
+      <text x="20" y="3" font-size="11" fill="#2c3527">杂灌·灰绿灌</text></g></g>
+    <g transform="translate(172,40)">
+      <line x1="0" y1="0" x2="22" y2="0" stroke="#24401f" stroke-width="3"/>
+      <text x="28" y="4" font-size="11" fill="#2c3527">网面边绳/支撑</text>
+      <line x1="0" y1="22" x2="22" y2="22" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="28" y="26" font-size="11" fill="#2c3527">L1 拼缝</text>
+      <line x1="0" y1="44" x2="22" y2="44" stroke="#d9a900" stroke-width="2" stroke-dasharray="3 4"/>
+      <text x="28" y="48" font-size="11" fill="#2c3527">L2 错缝</text>
+      <line x1="0" y1="66" x2="22" y2="66" stroke="#d96a2b" stroke-width="2" stroke-dasharray="3 4"/>
+      <text x="28" y="70" font-size="11" fill="#2c3527">L3 错缝</text>
+      <circle cx="11" cy="90" r="5" fill="#d83a2e" stroke="#fff" stroke-width="1.2"/>
+      <text x="28" y="94" font-size="11" fill="#2c3527">接触/顶褶点</text>
+    </g>
+  </g>
+
+  <!-- 右栏一：技术参数（原生 SVG 表） -->
+  <rect class="card" x="830" y="92" width="396" height="182" rx="8"/>
+  <text x="846" y="116" class="sec">一、架设技术参数（定稿）</text>
+  <text x="846" y="146" font-size="11.5" font-weight="700" fill="#1c2b18" text-anchor="start">选用产品</text><text x="958" y="146" font-size="11.5" font-weight="400" fill="#1c2b18" text-anchor="start">HD-LD85 林地数码迷彩伪装网</text><line x1="846" y1="155" x2="1210" y2="155" stroke="#d4d8cb" stroke-width="0.7"/><text x="846" y="167" font-size="11.5" font-weight="700" fill="#1c2b18" text-anchor="start">图案 / 遮光率</text><text x="958" y="167" font-size="11.5" font-weight="400" fill="#1c2b18" text-anchor="start">digital-woodland · 遮光 85%</text><line x1="846" y1="176" x2="1210" y2="176" stroke="#d4d8cb" stroke-width="0.7"/><text x="846" y="188" font-size="11.5" font-weight="700" fill="#1c2b18" text-anchor="start">网面朝向</text><text x="958" y="188" font-size="11.5" font-weight="400" fill="#1c2b18" text-anchor="start">主边 090°（东西走向）</text><line x1="846" y1="197" x2="1210" y2="197" stroke="#d4d8cb" stroke-width="0.7"/><text x="846" y="209" font-size="11.5" font-weight="700" fill="#1c2b18" text-anchor="start">架设高度</text><text x="958" y="209" font-size="11.5" font-weight="400" fill="#1c2b18" text-anchor="start">H = 2.50 m（杆顶离地）</text><line x1="846" y1="218" x2="1210" y2="218" stroke="#d4d8cb" stroke-width="0.7"/><text x="846" y="230" font-size="11.5" font-weight="700" fill="#1c2b18" text-anchor="start">倾斜角 / 方向</text><text x="958" y="230" font-size="11.5" font-weight="400" fill="#1c2b18" text-anchor="start">0.0° ／ 下坡方位 180°</text><line x1="846" y1="239" x2="1210" y2="239" stroke="#d4d8cb" stroke-width="0.7"/><text x="846" y="251" font-size="11.5" font-weight="700" fill="#1c2b18" text-anchor="start">加密层数</text><text x="958" y="251" font-size="11.5" font-weight="400" fill="#1c2b18" text-anchor="start">3 层（L1 主网 + 2 错缝层）</text><line x1="846" y1="260" x2="1210" y2="260" stroke="#d4d8cb" stroke-width="0.7"/>
+
+  <!-- 右栏二：支撑点坐标 -->
+  <rect class="card" x="830" y="286" width="396" height="226" rx="8"/>
+  <text x="846" y="310" class="sec">二、支撑点位置坐标（RTK 复核）</text>
+  <rect x="846" y="315" width="364" height="20" fill="#eef1e6"/><text x="852" y="330" font-size="10.5" font-weight="700" fill="#2c3a24" text-anchor="start">编号</text><text x="912" y="330" font-size="10.5" font-weight="700" fill="#2c3a24" text-anchor="start">点位</text><text x="1028" y="330" font-size="10.5" font-weight="700" fill="#2c3a24" text-anchor="end">E(m)</text><text x="1082" y="330" font-size="10.5" font-weight="700" fill="#2c3a24" text-anchor="end">N(m)</text><text x="1152" y="330" font-size="10.5" font-weight="700" fill="#2c3a24" text-anchor="end">杆高</text><line x1="846" y1="336" x2="1210" y2="336" stroke="#d4d8cb" stroke-width="1"/><text x="852" y="354" font-size="11" font-weight="700" fill="#1c2b18" text-anchor="start">P-NW</text><text x="912" y="354" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="start">西北支撑点 A</text><text x="1028" y="354" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">-3.50</text><text x="1082" y="354" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">3.00</text><text x="1152" y="354" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.50</text><line x1="846" y1="363" x2="1210" y2="363" stroke="#d4d8cb" stroke-width="0.7"/><rect x="846" y="364" width="364" height="22" fill="#fde2de" opacity="0.55"/><text x="852" y="378" font-size="11" font-weight="700" fill="#b3261c" text-anchor="start">P-NE</text><text x="912" y="378" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="start">东北支撑点 B</text><text x="1028" y="378" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">3.50</text><text x="1082" y="378" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.40</text><text x="1152" y="378" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.50</text><line x1="846" y1="387" x2="1210" y2="387" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="402" font-size="11" font-weight="700" fill="#1c2b18" text-anchor="start">P-SE</text><text x="912" y="402" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="start">东南支撑点 C</text><text x="1028" y="402" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">3.50</text><text x="1082" y="402" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">-3.00</text><text x="1152" y="402" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.50</text><line x1="846" y1="411" x2="1210" y2="411" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="426" font-size="11" font-weight="700" fill="#1c2b18" text-anchor="start">P-SW</text><text x="912" y="426" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="start">西南支撑点 D</text><text x="1028" y="426" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">-3.50</text><text x="1082" y="426" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">-3.00</text><text x="1152" y="426" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.50</text><line x1="846" y1="435" x2="1210" y2="435" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="450" font-size="11" font-weight="700" fill="#1c2b18" text-anchor="start">P-NM</text><text x="912" y="450" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="start">北缘中点 E</text><text x="1028" y="450" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">0.00</text><text x="1082" y="450" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">3.00</text><text x="1152" y="450" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.50</text><line x1="846" y1="459" x2="1210" y2="459" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="474" font-size="11" font-weight="700" fill="#1c2b18" text-anchor="start">P-SM</text><text x="912" y="474" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="start">南缘中点 F</text><text x="1028" y="474" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">0.00</text><text x="1082" y="474" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">-3.00</text><text x="1152" y="474" font-size="11" font-weight="400" fill="#1c2b18" text-anchor="end">2.50</text><line x1="846" y1="483" x2="1210" y2="483" stroke="#d4d8cb" stroke-width="0.7"/>
+  <text x="846" y="498" class="note">注：坐标原点为阵地中心 O；红底行为已南移的 P-NE。</text>
+
+  <!-- 右栏三：校核与补缝 -->
+  <rect class="card" x="830" y="524" width="396" height="190" rx="8"/>
+  <text x="846" y="548" class="sec">三、遮挡校核与加密补缝（manifold 布尔）</text>
+  <rect x="846" y="553" width="364" height="20" fill="#eef1e6"/><text x="852" y="568" font-size="10.3" font-weight="700" fill="#2c3a24" text-anchor="start">地物</text><text x="918" y="568" font-size="10.3" font-weight="700" fill="#2c3a24" text-anchor="start">关系</text><text x="1030" y="568" font-size="10.3" font-weight="700" fill="#2c3a24" text-anchor="end">穿透(m)</text><text x="1152" y="568" font-size="10.3" font-weight="700" fill="#2c3a24" text-anchor="end">重叠量</text><line x1="846" y1="574" x2="1210" y2="574" stroke="#d4d8cb" stroke-width="1"/><text x="852" y="587" font-size="10.8" font-weight="700" fill="#1c2b18" text-anchor="start">S04</text><text x="918" y="587" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="start">压实</text><text x="1030" y="587" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.00</text><text x="1152" y="587" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">46.4L</text><line x1="846" y1="596" x2="1210" y2="596" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="606" font-size="10.8" font-weight="700" fill="#1c2b18" text-anchor="start">S05</text><text x="918" y="606" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="start">邻近</text><text x="1030" y="606" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.00</text><text x="1152" y="606" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.0L</text><line x1="846" y1="615" x2="1210" y2="615" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="625" font-size="10.8" font-weight="700" fill="#1c2b18" text-anchor="start">S06</text><text x="918" y="625" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="start">邻近</text><text x="1030" y="625" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.00</text><text x="1152" y="625" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.0L</text><line x1="846" y1="634" x2="1210" y2="634" stroke="#d4d8cb" stroke-width="0.7"/><text x="852" y="644" font-size="10.8" font-weight="700" fill="#1c2b18" text-anchor="start">S07</text><text x="918" y="644" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="start">邻近</text><text x="1030" y="644" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.00</text><text x="1152" y="644" font-size="10.8" font-weight="400" fill="#1c2b18" text-anchor="end">0.0L</text><line x1="846" y1="653" x2="1210" y2="653" stroke="#d4d8cb" stroke-width="0.7"/>
+  <text x="846" y="668" class="note">补缝面积 1.20 m² ｜ 残留透空 0.08 m²</text>
+  <text x="846" y="686" class="note">网面域 40.9 m² ｜ 叠层实体 3517.7 L ｜ 层间叠压 160.3 L</text>
+  <text x="846" y="704" class="note">累计遮光达标面积（3 层）：40.9 m²</text>
+
+  <!-- 右栏四：匹配结论 -->
+  <rect class="card" x="830" y="726" width="396" height="128" rx="8"/>
+  <text x="846" y="750" class="sec">四、植被-网面匹配结论（致厂家）</text>
+  <text x="846" y="772" font-size="10.8" fill="#46513e">• 选定 HD-LD85：林地数码配色/斑块尺度与本地植被匹配。</text><text x="846" y="791" font-size="10.8" fill="#46513e">• 3 层累计遮光≈99%；补缝 1.2m²，残留透空 0.08m²。</text><text x="846" y="810" font-size="10.8" fill="#46513e">• P-NE 南移 0.60m 后 S04 顶褶消除，转为边缘压实贴合。</text><text x="846" y="829" font-size="10.8" fill="#46513e">• 建议厂家增灰绿低饱和斑块、网缘加可调挂点；HD-DF95 可作加密备选。</text>
+
+  <!-- 签批/作业说明栏 -->
+  <g>
+    <rect x="40" y="860" width="1186" height="24" fill="#eef1e6" stroke="#b9c0ae"/>
+    <text x="56" y="876" font-size="12" fill="#2c3a24">阵地伪装组作业：按本图坐标立 6 杆 → 张挂 L1（HD-LD85，H=2.50m，主边 090°）→ P-NE 就位至 E3.50/N2.40 → 依次加 L2、L3 错缝层 → 核对 S04 处无顶褶、拼缝不透空。</text>
+  </g>
+</svg>

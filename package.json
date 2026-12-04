@@ -1,0 +1,26 @@
+{
+  "name": "camonet-position-layout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "阵地伪装网布置图系统：现地勘察复原、产品选型、网面架设仿真、加密层补缝分析与布置图交付（原生 TypeScript + Web Components + three.js + manifold-3d）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4173",
+    "deliverables": "tsx scripts/gen-deliverables.ts",
+    "check:sim": "tsx scripts/check-sim.ts"
+  },
+  "dependencies": {
+    "manifold-3d": "3.5.5",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "puppeteer-core": "^24.43.1",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
+  }
+}

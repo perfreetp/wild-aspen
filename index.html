@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2324401f'/%3E%3Cpath d='M8 26 L16 14 L22 22 L26 17 L32 26 Z' fill='%237fb069'/%3E%3Ccircle cx='28' cy='11' r='3' fill='%23ffd24a'/%3E%3C/svg%3E" />
+    <title>阵地伪装网布置系统 · 勘察复原 / 选型 / 架设仿真 / 布置图交付</title>
+  </head>
+  <body>
+    <div id="app">
+      <app-topbar></app-topbar>
+
+      <survey-panel class="side-left"></survey-panel>
+
+      <main class="center-col">
+        <viewport-3d></viewport-3d>
+        <drill-dock></drill-dock>
+      </main>
+
+      <right-panel class="side-right"></right-panel>
+
+      <photo-viewer></photo-viewer>
+      <app-toast></app-toast>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

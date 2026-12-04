@@ -1,0 +1,398 @@
+{
+  "productId": "HD-LD85",
+  "productName": "衡盾伪装器材厂 HD-LD85 林地数码迷彩伪装网",
+  "orientationAz": 90,
+  "heightM": 2.5,
+  "tiltDeg": 0,
+  "tiltDirDeg": 180,
+  "layers": 3,
+  "supports": [
+    {
+      "id": "P-NW",
+      "label": "西北支撑点 A",
+      "e": -3.5,
+      "n": 3,
+      "heightAGL": 2.5,
+      "corner": true,
+      "role": "西北角主杆，网面角点"
+    },
+    {
+      "id": "P-NE",
+      "label": "东北支撑点 B",
+      "e": 3.5,
+      "n": 2.4,
+      "heightAGL": 2.5,
+      "corner": true,
+      "role": "东北角主杆；顶褶演练中向南挪 0.6m"
+    },
+    {
+      "id": "P-SE",
+      "label": "东南支撑点 C",
+      "e": 3.5,
+      "n": -3,
+      "heightAGL": 2.5,
+      "corner": true,
+      "role": "东南角主杆，网面角点"
+    },
+    {
+      "id": "P-SW",
+      "label": "西南支撑点 D",
+      "e": -3.5,
+      "n": -3,
+      "heightAGL": 2.5,
+      "corner": true,
+      "role": "西南角主杆，网面角点"
+    },
+    {
+      "id": "P-NM",
+      "label": "北缘中点 E",
+      "e": 0,
+      "n": 3,
+      "heightAGL": 2.5,
+      "corner": false,
+      "role": "北缘辅助立杆，控制边绳垂度"
+    },
+    {
+      "id": "P-SM",
+      "label": "南缘中点 F",
+      "e": 0,
+      "n": -3,
+      "heightAGL": 2.5,
+      "corner": false,
+      "role": "南缘辅助立杆，控制边绳垂度"
+    }
+  ],
+  "relocationLog": [
+    {
+      "supportId": "P-NE",
+      "from": {
+        "e": 3.5,
+        "n": 3
+      },
+      "to": {
+        "e": 3.5,
+        "n": 2.4
+      },
+      "delta": {
+        "e": 0,
+        "n": -0.6000000000000001
+      },
+      "reason": "NE 角 S04 荆条顶（2.62m）在 H=2.5m 时顶起网面形成褶裥；将 P-NE 沿南北轴向南挪 0.6m，使东北缘绳从灌丛冠顶北侧让过，网缘压于灌丛南侧枝梢形成压实贴合。"
+    }
+  ],
+  "contacts": [
+    {
+      "vegId": "T01",
+      "vegName": "油松（西北林缘）",
+      "cls": "pine",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -5.2,
+      "contactN": 4.6,
+      "conclusion": "背景乔木（冠层底高约 3.1m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T02",
+      "vegName": "油松（东北背景大树）",
+      "cls": "pine",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 5.6,
+      "contactN": 5.2,
+      "conclusion": "背景乔木（冠层底高约 3.6m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T03",
+      "vegName": "小叶杨（西侧）",
+      "cls": "broadleaf",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -6.5,
+      "contactN": -1.5,
+      "conclusion": "背景乔木（冠层底高约 3.3m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T04",
+      "vegName": "国槐（东南）",
+      "cls": "broadleaf",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 6.8,
+      "contactN": -2.8,
+      "conclusion": "背景乔木（冠层底高约 2.8m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T05",
+      "vegName": "油松（正北）",
+      "cls": "pine",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -1.5,
+      "contactN": 7.5,
+      "conclusion": "背景乔木（冠层底高约 3.7m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T06",
+      "vegName": "旱柳（正南）",
+      "cls": "broadleaf",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 1.2,
+      "contactN": -7.2,
+      "conclusion": "背景乔木（冠层底高约 3.3m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T07",
+      "vegName": "油松（西北角）",
+      "cls": "pine",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -7.8,
+      "contactN": 6.8,
+      "conclusion": "背景乔木（冠层底高约 3.0m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "T08",
+      "vegName": "加杨（正东）",
+      "cls": "broadleaf",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 8.2,
+      "contactN": 1.2,
+      "conclusion": "背景乔木（冠层底高约 3.4m），高于网面，构成背景林冠遮挡，不接触网面。"
+    },
+    {
+      "vegId": "S01",
+      "vegName": "荆条灌丛（网内西北）",
+      "cls": "shrub-olive",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -2.3,
+      "contactN": 2.35,
+      "conclusion": "灌丛位于网面投影内但顶高低于网面（净空约 0.61m），透过网孔可见，不接触。"
+    },
+    {
+      "vegId": "S02",
+      "vegName": "酸枣灌丛（网内东南）",
+      "cls": "shrub-ochre",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 2.7,
+      "contactN": -2.2,
+      "conclusion": "灌丛位于网面投影内但顶高低于网面（净空约 0.91m），透过网孔可见，不接触。"
+    },
+    {
+      "vegId": "S03",
+      "vegName": "杂灌丛（网内西南）",
+      "cls": "shrub-mixed",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -2.8,
+      "contactN": -2.4,
+      "conclusion": "灌丛位于网面投影内但顶高低于网面（净空约 0.48m），透过网孔可见，不接触。"
+    },
+    {
+      "vegId": "S04",
+      "vegName": "荆条灌丛（东北角·顶褶源）",
+      "cls": "shrub-olive",
+      "kind": "compact-contact",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0.04636262569764804,
+      "contactE": 2.55,
+      "contactN": 2.72,
+      "conclusion": "网面与荆条灌丛（东北角·顶褶源）冠块重叠，重叠区压实贴合（抬升 0.26m，压实度 100%），遮挡连续。 manifold 布尔交集体积约 46.4 L（网面薄实体与植被块重叠）。"
+    },
+    {
+      "vegId": "S05",
+      "vegName": "荆条灌丛（北缘外）",
+      "cls": "shrub-olive",
+      "kind": "edge-near",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 0.6,
+      "contactN": 3.35,
+      "conclusion": "地物在网缘外侧 0.45m，冠幅与网缘相交形成边缘陪衬遮挡，无顶褶。"
+    },
+    {
+      "vegId": "S06",
+      "vegName": "柠条灌丛（东缘外）",
+      "cls": "shrub-ochre",
+      "kind": "edge-near",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 3.9,
+      "contactN": 0.8,
+      "conclusion": "地物在网缘外侧 0.40m，冠幅与网缘相交形成边缘陪衬遮挡，无顶褶。"
+    },
+    {
+      "vegId": "S07",
+      "vegName": "杂灌丛（西缘外）",
+      "cls": "shrub-mixed",
+      "kind": "edge-near",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -4.2,
+      "contactN": -0.6,
+      "conclusion": "地物在网缘外侧 0.70m，冠幅与网缘相交形成边缘陪衬遮挡，无顶褶。"
+    },
+    {
+      "vegId": "S08",
+      "vegName": "荆条灌丛（南缘外）",
+      "cls": "shrub-olive",
+      "kind": "edge-near",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 1.8,
+      "contactN": -3.5,
+      "conclusion": "地物在网缘外侧 0.50m，冠幅与网缘相交形成边缘陪衬遮挡，无顶褶。"
+    },
+    {
+      "vegId": "S09",
+      "vegName": "酸枣灌丛（正北）",
+      "cls": "shrub-ochre",
+      "kind": "edge-near",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": -1.2,
+      "contactN": 4.1,
+      "conclusion": "地物在网缘外侧 1.10m，冠幅与网缘相交形成边缘陪衬遮挡，无顶褶。"
+    },
+    {
+      "vegId": "S10",
+      "vegName": "杂灌丛（东北缘外）",
+      "cls": "shrub-mixed",
+      "kind": "clear",
+      "penetration": 0,
+      "ridgeAmplitude": 0,
+      "overlapVolume": 0,
+      "contactE": 4.4,
+      "contactN": 3.6,
+      "conclusion": "与网面净距充足（距网缘 1.5m），作为背景植被层。"
+    }
+  ],
+  "coverage": {
+    "domainArea": 40.949902988023126,
+    "layerGeomArea": [
+      39.72755289965585,
+      40.1279621011258,
+      39.31769667308684
+    ],
+    "shadedArea": [
+      37.758879552849024,
+      40.682255748850594,
+      40.873816382572855
+    ],
+    "seamFilledArea": 1.203839728003111,
+    "residualGapArea": 0.07608660545026479,
+    "layerOverlapVolume": 0.1603242485201458,
+    "layerUnionVolume": 3.517731641910017,
+    "gapPoints": [
+      {
+        "e": 3.2558911206652192,
+        "n": -0.24675990639975198
+      }
+    ],
+    "seamPoints": [
+      {
+        "e": 2.4850434327719175,
+        "n": -2.966828874189472
+      },
+      {
+        "e": 0.5258911206652185,
+        "n": -2.753902763542609
+      },
+      {
+        "e": -1.502488218242586,
+        "n": -1.9642857142857144
+      },
+      {
+        "e": 2.486520147017138,
+        "n": -1.8390105966315093
+      },
+      {
+        "e": 0.5302194210391415,
+        "n": -1.5585733293209956
+      },
+      {
+        "e": -1.4995433706649297,
+        "n": -0.7500000000000002
+      },
+      {
+        "e": 2.4879968612623595,
+        "n": -0.7111923190735474
+      },
+      {
+        "e": 0.5345477214130645,
+        "n": -0.36324389509938215
+      },
+      {
+        "e": -1.496598523087273,
+        "n": 0.46428571428571425
+      },
+      {
+        "e": 2.4894735755075805,
+        "n": 0.4166259584844151
+      },
+      {
+        "e": 0.5388760217869873,
+        "n": 0.8320855391222309
+      },
+      {
+        "e": -1.4936536755096155,
+        "n": 1.6785714285714293
+      },
+      {
+        "e": 2.4909502897528006,
+        "n": 1.5444442360423767
+      },
+      {
+        "e": 0.5432043221609106,
+        "n": 2.027414973343844
+      },
+      {
+        "e": -1.4907088279319582,
+        "n": 2.8928571428571432
+      }
+    ]
+  },
+  "matchSummary": [
+    "选定 HD-LD85 林地数码网：底色 #3a4a2c 与油松冠色 #2f6b46、荆条橄榄绿 #8a9a45 同属冷绿—橄榄绿区间，数码小斑块（tile 0.9m）与荆条/杂灌细碎冠层尺度接近。",
+    "遮光率 85% 单层对背景乔木林（冠层密实、光照 85klx 直射）偏透：三层叠加后累计遮光约 99.7%，可满足阵地遮障；单层宜作为主网、加密层补缝增密。",
+    "PH-S 阴天漫射条件下背景呈灰冷绿（#566644 类），HD-LD85 印花中 #7d8c4a 亮色斑块在阴天略跳，建议厂家增加一档灰绿低饱和斑块。",
+    "东北 S04 荆条顶高 2.62m 与 2.5m 网高冲突属于架设点选址问题，南移 P-NE 0.6m 后解决；但产品层面建议在网缘 0.5m 增设加强边绳/可调节挂点，以适应灌木顶高差。",
+    "量化校核（3 层 / 架设高 2.50m）：顶褶接触 0 处；压实接触 1 处；manifold 网-植被布尔重叠总量 46.4 L。",
+    "加密补缝：网面域 40.9 m²；拼缝被后续层错缝补住 1.20 m²；三层累计遮光达标面积 40.9 m²，残留透空 0.08 m²。",
+    "选址修正已生效：P-NE 南移 0.60m 后 S04 荆条顶不再位于网面投影内，顶褶消除，网缘与灌丛南侧枝梢转为压实贴合——建议厂家在网缘 0.5m 增设加强边绳/可调节挂点，以适应灌木顶高差。",
+    "选型改进建议：①为 HD-LD85 增加一档灰绿低饱和斑块以匹配阴天漫射背景（PH-S）；②数码斑块 tile 0.9m 与荆条冠幅 1.5–1.7m 尺度匹配，可保留；③若阵地需三层加密，推荐 HD-DF95（遮光 95%、1m 拼缝）作为加密层备选，但应评估 460g/m² 重量与风阻。"
+  ],
+  "finalizedAt": "2026-12-05T10:30:00+08:00",
+  "author": "阵地伪装组（伪装网布置仿真系统生成）"
+}

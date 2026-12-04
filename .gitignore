@@ -1,6 +1,15 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.local
 .env
 .env.*
 !.env.example
+
+# 运行日志与临时截图
+*.log
+.tmp/
+
 *.pem
 *.key
 *.p12
@@ -12,7 +21,6 @@ secrets.*
 credentials*.json
 .npmrc
 .pypirc
-node_modules/
 __pycache__/
 .venv/
 venv/
