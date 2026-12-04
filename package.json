@@ -1,0 +1,22 @@
+{
+  "name": "vault-brick-layout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "穹窿顶券砖砌筑排布图生成工具（原生 TypeScript + Web Components + PixiJS）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.0"
+  }
+}
