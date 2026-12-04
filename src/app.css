@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  --bg: #1a1d21;
+  --panel: #20252b;
+  --border: #30373f;
+  --text: #d8dee6;
+  --muted: #8b95a1;
+  --accent: #5d7fa3;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+button {
+  font-family: inherit;
+}
+.panel-block {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a424b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
