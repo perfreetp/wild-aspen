@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-brand="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2e5bff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>教具智配 · 教室选型与配置平台</title>
+    <script>
+      // 主题引导脚本：在 React 挂载前同步设置 data 属性与底色，避免亮暗/品牌切换闪屏与跳动
+      (function () {
+        try {
+          var theme = localStorage.getItem('edufit-theme') || 'light';
+          var brand = localStorage.getItem('edufit-brand') || 'blue';
+          var user = localStorage.getItem('edufit-user');
+          if (theme !== 'dark' && theme !== 'light') theme = 'light';
+          if (brand !== 'red' && brand !== 'blue') brand = 'blue';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.setAttribute('data-brand', brand);
+          root.style.colorScheme = theme;
+          var bg = theme === 'dark' ? '#0d1220' : '#f4f6fb';
+          root.style.background = bg;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', brand === 'red' ? '#b5342a' : '#2e5bff');
+          window.__EDUFIT_BOOT__ = { theme: theme, brand: brand, user: user };
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html, body { margin: 0; padding: 0; }
+      #boot-splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+        color: #8b94ab; background: #f4f6fb; transition: opacity .25s ease;
+      }
+      html[data-theme="dark"] #boot-splash { background: #0d1220; color: #7f8aa8; }
+      #boot-splash .boot-logo {
+        width: 56px; height: 56px; border-radius: 16px;
+        background: linear-gradient(135deg, #2e5bff, #6a92ff);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 26px; font-weight: 800;
+        box-shadow: 0 12px 30px -10px rgba(46, 91, 255, .55);
+      }
+      html[data-brand="red"] #boot-splash .boot-logo {
+        background: linear-gradient(135deg, #b5342a, #e07a5f);
+        box-shadow: 0 12px 30px -10px rgba(181, 52, 42, .55);
+      }
+      #boot-splash .boot-spin {
+        width: 22px; height: 22px; border-radius: 50%;
+        border: 3px solid rgba(139, 148, 171, .25); border-top-color: currentColor;
+        animation: edufit-spin .8s linear infinite;
+      }
+      @keyframes edufit-spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot-splash">
+        <div class="boot-logo">教</div>
+        <div class="boot-spin"></div>
+        <div style="font-size:13px;letter-spacing:2px;">教具智配平台加载中…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "edufit-classroom-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "教具选型与教室配置平台 — React + Ant Design + 本地 SQLite 模拟接口",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "python server/server.py",
+    "dev:all": "node scripts/dev-all.mjs",
+    "start": "node scripts/dev-all.mjs",
+    "db:reset": "python server/server.py --reset --no-open"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.5.2",
+    "antd": "^5.27.0",
+    "dayjs": "^1.11.13",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}

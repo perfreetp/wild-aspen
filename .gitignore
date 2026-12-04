@@ -1,3 +1,16 @@
+node_modules/
+dist/
+server/data/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.vite/
+
+# 本地验证产物与临时文件
+shots/
+.tmp-bootstrap.json
+
 .env
 .env.*
 !.env.example
@@ -12,7 +25,5 @@ secrets.*
 credentials*.json
 .npmrc
 .pypirc
-node_modules/
-__pycache__/
 .venv/
 venv/
